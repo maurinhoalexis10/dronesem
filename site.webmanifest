@@ -1,0 +1,23 @@
+{
+  "name": "Dronesem | Servicios Aéreos con Drones en Chile",
+  "short_name": "Dronesem",
+  "description": "Servicios con drones profesionales e industriales en Chile con certificación AOC 1659 DGAC.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060B16",
+  "theme_color": "#0B66FF",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "/assets/images/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

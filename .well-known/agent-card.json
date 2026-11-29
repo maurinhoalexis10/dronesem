@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "name": "Dronesem (Drones E&M SpA)",
+  "description": "Empresa chilena certificada AOC 1659 por la DGAC especializada en servicios aéreos profesionales e industriales con drones: fotogrametría RGB/LiDAR/multiespectral, inspecciones aéreas, termografía, vigilancia, búsqueda y rescate, tendido de hilo guía, servicio técnico y academia de drones.",
+  "url": "https://dronesem.cl/",
+  "language": "es-CL",
+  "areaServed": "CL",
+  "certifications": [
+    {
+      "authority": "Dirección General de Aeronáutica Civil (DGAC Chile)",
+      "credential": "AOC 1659"
+    }
+  ],
+  "contact": {
+    "email": "contacto@dronesem.cl",
+    "telephone": "+56 9 4759 5443",
+    "whatsapp": "https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n",
+    "instagram": "https://www.instagram.com/dronesem.spa/"
+  },
+  "resources": {
+    "llms_txt": "https://dronesem.cl/llms.txt",
+    "llms_full_txt": "https://dronesem.cl/llms-full.txt",
+    "sitemap": "https://dronesem.cl/sitemap.xml"
+  },
+  "services": [
+    "Inspecciones Aéreas",
+    "Seguridad y Vigilancia",
+    "Fotogrametría Aérea",
+    "Termografía Aérea",
+    "Búsqueda y Rescate",
+    "Cableado con Dron (Tendido de hilo guía)",
+    "Servicio Técnico y Arriendo de Drones RPA",
+    "Academia de Drones (Certificación RPA DGAC)",
+    "Agricultura de Precisión"
+  ]
+}

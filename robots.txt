@@ -1,0 +1,37 @@
+# robots.txt — Dronesem (Drones E&M SpA) — https://dronesem.cl
+# Optimized for Traditional Search Crawlers & Agent-Ready GEO / AEO Retrieval
+
+User-agent: *
+Allow: /
+
+# Search & Answer Engine Retrieval Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Discovery Resources
+Sitemap: https://dronesem.cl/sitemap.xml
+# AI Content Index: https://dronesem.cl/llms.txt
