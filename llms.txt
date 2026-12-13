@@ -9,9 +9,9 @@ Dronesem entrega soluciones aéreas avanzadas para minería, energía, construcc
 - **Sitio Web:** https://dronesem.cl/
 - **Razón Social / Marca:** Drones E&M SpA (Dronesem)
 - **Certificación:** AOC 1659 — Dirección General de Aeronáutica Civil (DGAC Chile)
-- **Correo electrónico:** contacto@dronesem.cl
-- **WhatsApp:** +56 9 4759 5443 (https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n)
-- **Teléfono:** 9 4759 5443
+- **Correo electrónico:** dronesemspa@gmail.com
+- **WhatsApp:** +56 9 2382 4687 (https://wa.me/56923824687?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n)
+- **Teléfono:** 9 2382 4687
 - **Instagram:** https://www.instagram.com/dronesem.spa/ (@dronesem.spa)
 - **Cobertura:** Todo el territorio de Chile
 
@@ -21,9 +21,10 @@ Dronesem entrega soluciones aéreas avanzadas para minería, energía, construcc
 - [Fotogrametría Aérea](https://dronesem.cl/#servicios): Fotogrametría aérea y levantamientos topográficos avanzados con RGB, termografía, análisis multiespectral y LiDAR.
 - [Termografía Aérea](https://dronesem.cl/#servicios): Inspección térmica aérea para plantas solares, subestaciones, líneas eléctricas y eficiencia energética.
 - [Búsqueda y Rescate](https://dronesem.cl/#servicios): Apoyo aéreo especializado para operaciones de búsqueda y rescate en terreno complejo con sensores ópticos y térmicos.
-- [Cableado con Dron](https://dronesem.cl/#servicios): Tendido de hilo guía con drones en líneas de distribución y transmisión eléctrica.
-- [Servicio Técnico](https://dronesem.cl/#servicios): Diagnóstico, calibración y soporte técnico para equipos RPA profesionales y arriendo de drones y pilotos certificados.
-- [Academia de Drones](https://dronesem.cl/#servicios): Capacitación profesional con cursos de drones y formación para certificación de operador RPA ante la DGAC.
+
+## Clientes y contenidos
+- [Clientes y sectores](https://dronesem.cl/#clientes): Sectores industriales atendidos por Dronesem.
+- [Blog](https://dronesem.cl/#blog): Guías sobre inspecciones aéreas, termografía y búsqueda y rescate.
 
 ## Documentación Extendida
 - [Guía Completa para Agentes e IA](https://dronesem.cl/llms-full.txt): Detalle completo de servicios, industrias, normativa aeronáutica chilena y preguntas frecuentes.

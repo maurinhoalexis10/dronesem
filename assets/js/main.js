@@ -1,17 +1,36 @@
 /**
- * DRONESEM (Drones E&M SpA) — Main Interactive Controller
- * Lightweight, zero-dependency ES module for navigation, auto-sliding carousels,
- * accessible service detail modals, and direct WhatsApp/email quote workflows.
+ * DRONESEM (Drones E&M SpA) — Propuesta 3 Interactive Controller
+ * Zero-dependency static ES module powering:
+ * - Floating capsule header, mobile drawer & active section scroll-spy
+ * - Interactive Multiesensor Lab (pixel-aligned clip-path slider + mode switcher + lazy video)
+ * - 12-Column Editorial Bento Services category filter
+ * - 4-Phase Flight Protocol Console with synchronized video stage
+ * - Responsive auto-sliding carousels (Clients & Instagram)
+ * - Accessible Service Detail Modal (<dialog>) with aerial video preview
+ * - Quick-Select Service Chips & WhatsApp / Email quote workflow
  */
 
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '56947595443';
-  const CONTACT_EMAIL = 'contacto@dronesem.cl';
+  const WHATSAPP_NUMBER = '56923824687';
+  const CONTACT_EMAIL = 'dronesemspa@gmail.com';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
 
-  /* ==================== 1. HEADER SCROLL & MOBILE DRAWER ==================== */
+  // Enforce WebKit/iOS Safari muted + inline playback attributes before play()
+  function prepareInlineVideo(videoEl) {
+    if (!videoEl) return;
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute('muted', '');
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('webkit-playsinline', '');
+    videoEl.setAttribute('x-webkit-airplay', 'deny');
+  }
+
+  /* ==================== 1. HEADER SCROLL, MOBILE DRAWER & SCROLL SPY ==================== */
   const header = document.getElementById('site-header');
   const menuToggle = document.getElementById('mobile-menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
@@ -19,7 +38,7 @@
 
   function updateHeaderState() {
     if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 28);
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
   }
 
   window.addEventListener('scroll', updateHeaderState, { passive: true });
@@ -49,21 +68,90 @@
       }
     });
 
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && !mobileNav.hidden) {
-        setMobileMenu(false);
-      }
-    }, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        if (window.innerWidth > 768 && !mobileNav.hidden) {
+          setMobileMenu(false);
+        }
+      },
+      { passive: true }
+    );
   }
 
-  // Accurate Scroll-Position Active Navigation Spy
-  const spySections = ['sobre-nosotros', 'servicios', 'contacto']
+  const dropdownToggles = Array.from(document.querySelectorAll('.nav-dropdown-toggle'));
+  const supportsDropdownHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function setNavDropdown(toggle, open) {
+    if (!toggle) return;
+    const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.setAttribute('aria-expanded', String(open));
+    if (menu) menu.hidden = !open;
+  }
+
+  function closeNavDropdowns(except = null) {
+    dropdownToggles.forEach((toggle) => {
+      if (toggle !== except) {
+        setNavDropdown(toggle, false);
+      }
+    });
+  }
+  dropdownToggles.forEach((toggle) => {
+    const dropdownItem = toggle.closest('.nav-item--dropdown');
+
+    dropdownItem?.addEventListener('pointerenter', (event) => {
+      if (!supportsDropdownHover.matches || event.pointerType === 'touch') return;
+      closeNavDropdowns(toggle);
+      setNavDropdown(toggle, true);
+    });
+
+    dropdownItem?.addEventListener('pointerleave', (event) => {
+      if (!supportsDropdownHover.matches || event.pointerType === 'touch') return;
+      if (dropdownItem.matches(':focus-within')) return;
+      setNavDropdown(toggle, false);
+    });
+
+    dropdownItem?.addEventListener('focusin', () => {
+      closeNavDropdowns(toggle);
+      setNavDropdown(toggle, true);
+    });
+
+    dropdownItem?.addEventListener('focusout', (event) => {
+      const focusStayedInside = dropdownItem.contains(event.relatedTarget);
+      const pointerStayedInside = supportsDropdownHover.matches && dropdownItem.matches(':hover');
+      if (!focusStayedInside && !pointerStayedInside) setNavDropdown(toggle, false);
+    });
+
+    toggle.addEventListener('click', (event) => {
+      // Mouse users open desktop menus by hovering; preserve click for touch and keyboard.
+      if (supportsDropdownHover.matches) {
+        if (event.detail > 0) return;
+        closeNavDropdowns(toggle);
+        setNavDropdown(toggle, true);
+        return;
+      }
+      const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+      closeNavDropdowns(toggle);
+      setNavDropdown(toggle, willOpen);
+    });
+  });
+  document.querySelectorAll('.nav-dropdown-link').forEach((link) => {
+    link.addEventListener('click', () => closeNavDropdowns());
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.nav-item--dropdown')) closeNavDropdowns();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeNavDropdowns();
+  });
+
+  const spySections = ['tecnologia', 'servicios', 'sobre-nosotros', 'normativa-dgac', 'clientes', 'blog', 'contacto']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   function updateActiveNav() {
     if (!spySections.length) return;
-    const triggerY = 180;
+    const triggerY = 185;
     let currentId = '';
 
     for (const sec of spySections) {
@@ -73,7 +161,6 @@
       }
     }
 
-    // Near very bottom of page, keep Contacto highlighted if visible
     const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
     if (nearBottom) {
       currentId = 'contacto';
@@ -87,7 +174,511 @@
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   updateActiveNav();
 
-  /* ==================== 2. AUTO-SLIDING CAROUSELS ==================== */
+  /* ==================== 2. INTERACTIVE MULTISENSOR LAB (CLIP-PATH SLIDER) ==================== */
+  const SENSOR_MODES = {
+    thermal: {
+      baseImg: 'assets/images/p3/sensor-thermal-rgb.webp',
+      baseAlt: 'Vista óptica aérea de aerogenerador y subestación eléctrica en terreno montañoso',
+      overlayImg: 'assets/images/p3/sensor-thermal-ir.webp',
+      overlayAlt: 'Vista termográfica radiométrica resaltando anomalías térmicas en góndola y transformadores',
+      leftLabel: 'SENSOR IR · RADIOMÉTRICO',
+      rightLabel: 'ÓPTICO RGB · 4K',
+      badge: 'DIAGNÓSTICO TÉRMICO',
+      title: 'Detección temprana de puntos calientes en energía e industria',
+      desc: 'Identificamos sobrecargas en transformadores, fallas de aislamiento en subestaciones, desgaste mecánico en aerogeneradores y celdas fotovoltaicas defectuosas sin cortar el suministro eléctrico.',
+      metrics: [
+        { dt: 'Sensibilidad Térmica', dd: '< 50 mK', mono: true },
+        { dt: 'Entregables Técnicos', dd: 'Informe IR + GeoTIFF', mono: false },
+        { dt: 'Reducción de Riesgo', dd: '0% Exposición en Altura', mono: false }
+      ],
+      video: 'assets/video/service-termografia.mp4',
+      poster: 'assets/images/services/termografia-aerea.webp',
+      videoCaption: 'CAPTURA REAL · TERMOGRAFÍA AÉREA',
+      serviceKey: 'termografia'
+    },
+  };
+
+  function initSensorLab() {
+    const labSection = document.getElementById('tecnologia');
+    const viewport = document.getElementById('sensor-compare');
+    const baseImg = document.getElementById('compare-img-base');
+    const overlayImg = document.getElementById('compare-img-overlay');
+    const divider = document.getElementById('compare-divider');
+    const rangeInput = document.getElementById('compare-range');
+    const labelLeft = document.getElementById('compare-label-left');
+    const labelRight = document.getElementById('compare-label-right');
+    const specBadge = document.getElementById('spec-badge');
+    const specTitle = document.getElementById('spec-title');
+    const specDesc = document.getElementById('spec-desc');
+    const specMetrics = document.getElementById('spec-metrics');
+    const specVideo = document.getElementById('spec-preview-video');
+    const specVideoCaption = document.getElementById('spec-video-caption');
+    const specOpenModal = document.getElementById('spec-open-modal');
+    const modeButtons = Array.from(document.querySelectorAll('[data-sensor-mode]'));
+
+    if (!viewport || !overlayImg || !divider || !rangeInput) return;
+
+    let currentPercent = Number(rangeInput.value) || 52;
+    let userInteracted = false;
+    let labVisible = false;
+    let activeModeKey = 'thermal';
+    let videoInitialized = false;
+
+    // Direct compositor updates with -webkit prefixes (Safari 15-18 + Chrome/Firefox)
+    function applySplit(percent, fromUser = false) {
+      const clamped = Math.min(94, Math.max(6, Number(percent)));
+      currentPercent = clamped;
+      if (fromUser) {
+        userInteracted = true;
+      }
+
+      const width = viewport.clientWidth || viewport.getBoundingClientRect().width || 0;
+      const xPx = Math.round((clamped / 100) * width);
+      const clipVal = `inset(0 ${(100 - clamped).toFixed(2)}% 0 0)`;
+      const transformVal = `translate3d(${xPx}px, 0, 0)`;
+
+      overlayImg.style.webkitClipPath = clipVal;
+      overlayImg.style.clipPath = clipVal;
+      divider.style.webkitTransform = transformVal;
+      divider.style.transform = transformVal;
+      viewport.dataset.percent = String(Math.round(clamped));
+      rangeInput.value = String(Math.round(clamped));
+      rangeInput.setAttribute('aria-valuenow', String(Math.round(clamped)));
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = viewport.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      applySplit(pct, true);
+    }
+
+    // Native keyboard & accessibility slider support
+    rangeInput.addEventListener('input', (e) => {
+      applySplit(e.target.value, true);
+    });
+
+    rangeInput.addEventListener('change', (e) => {
+      applySplit(e.target.value, true);
+    });
+
+    // Direct pointer/touch drag on viewport (fixes iOS Safari range thumb-only limitation)
+    let isDragging = false;
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isDragging = true;
+      updateFromClientX(e.clientX);
+      if (typeof viewport.setPointerCapture === 'function') {
+        try {
+          viewport.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      updateFromClientX(e.clientX);
+    });
+
+    const stopDrag = () => {
+      isDragging = false;
+    };
+    viewport.addEventListener('pointerup', stopDrag);
+    viewport.addEventListener('pointercancel', stopDrag);
+
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches && e.touches.length === 1) {
+          updateFromClientX(e.touches[0].clientX);
+        }
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches && e.touches.length === 1) {
+          updateFromClientX(e.touches[0].clientX);
+        }
+      },
+      { passive: true }
+    );
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => applySplit(currentPercent, false));
+      ro.observe(viewport);
+    } else {
+      window.addEventListener('resize', () => applySplit(currentPercent, false), { passive: true });
+    }
+
+    applySplit(currentPercent, false);
+
+    // Expose tiny hook for motion.js initial reveal demo sweep
+    window.DronesemSensorLab = {
+      setPercent(pct) {
+        applySplit(pct, false);
+      },
+      hasInteracted() {
+        return userInteracted;
+      }
+    };
+
+    function playSpecVideoIfAllowed() {
+      if (!specVideo || prefersReducedMotion || saveData || !labVisible || document.hidden) return;
+      prepareInlineVideo(specVideo);
+      if (!videoInitialized) {
+        videoInitialized = true;
+        const initialSrc = specVideo.dataset.src || SENSOR_MODES[activeModeKey].video;
+        specVideo.src = initialSrc;
+        specVideo.load();
+      }
+      const p = specVideo.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
+      }
+    }
+
+    function switchSpecVideo(videoSrc, posterSrc) {
+      if (!specVideo) return;
+      prepareInlineVideo(specVideo);
+      specVideo.poster = posterSrc;
+      specVideo.dataset.src = videoSrc;
+
+      if (prefersReducedMotion || saveData) {
+        specVideo.pause();
+        specVideo.removeAttribute('src');
+        specVideo.load();
+        return;
+      }
+
+      specVideo.classList.add('is-switching');
+      videoInitialized = true;
+      specVideo.src = videoSrc;
+      specVideo.load();
+
+      const finishFade = () => {
+        specVideo.classList.remove('is-switching');
+      };
+
+      specVideo.addEventListener('loadeddata', finishFade, { once: true });
+      specVideo.addEventListener('canplay', finishFade, { once: true });
+      window.setTimeout(finishFade, 420);
+
+      if (labVisible && !document.hidden) {
+        const p = specVideo.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {});
+        }
+      }
+    }
+
+    function setSensorMode(modeKey) {
+      const mode = SENSOR_MODES[modeKey];
+      if (!mode || modeKey === activeModeKey) return;
+      activeModeKey = modeKey;
+
+      modeButtons.forEach((btn) => {
+        const isActive = btn.dataset.sensorMode === modeKey;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+
+      if (baseImg) {
+        baseImg.src = mode.baseImg;
+        baseImg.alt = mode.baseAlt;
+      }
+      if (overlayImg) {
+        overlayImg.src = mode.overlayImg;
+        overlayImg.alt = mode.overlayAlt;
+      }
+      if (labelLeft) labelLeft.textContent = mode.leftLabel;
+      if (labelRight) labelRight.textContent = mode.rightLabel;
+      if (specBadge) specBadge.textContent = mode.badge;
+      if (specTitle) specTitle.textContent = mode.title;
+      if (specDesc) specDesc.textContent = mode.desc;
+      if (specVideoCaption) specVideoCaption.textContent = mode.videoCaption;
+      if (specOpenModal) specOpenModal.dataset.openService = mode.serviceKey;
+
+      if (specMetrics) {
+        specMetrics.innerHTML = '';
+        mode.metrics.forEach((item) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'spec-metric-item';
+          const dt = document.createElement('dt');
+          dt.textContent = item.dt;
+          const dd = document.createElement('dd');
+          if (item.mono) dd.className = 'mono-num';
+          dd.textContent = item.dd;
+          wrap.appendChild(dt);
+          wrap.appendChild(dd);
+          specMetrics.appendChild(wrap);
+        });
+      }
+
+      switchSpecVideo(mode.video, mode.poster);
+
+      if (!prefersReducedMotion && window.gsap && specTitle && specDesc) {
+        window.gsap.fromTo(
+          [specBadge, specTitle, specDesc, specMetrics],
+          { opacity: 0.45, y: 6 },
+          { opacity: 1, y: 0, duration: 0.28, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        userInteracted = true;
+        setSensorMode(btn.dataset.sensorMode);
+      });
+    });
+
+    if (labSection && specVideo && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          labVisible = entries[0].isIntersecting;
+          if (labVisible) {
+            playSpecVideoIfAllowed();
+          } else if (videoInitialized) {
+            specVideo.pause();
+          }
+        },
+        { rootMargin: '180px 0px', threshold: 0.05 }
+      );
+      io.observe(labSection);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!specVideo || !videoInitialized) return;
+      if (document.hidden) {
+        specVideo.pause();
+      } else if (labVisible) {
+        playSpecVideoIfAllowed();
+      }
+    });
+  }
+
+  initSensorLab();
+
+  /* ==================== 3. BENTO SERVICES CATEGORY FILTER ==================== */
+  function initServiceFilters() {
+    const grid = document.getElementById('bento-services-grid');
+    const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll('#bento-services-grid .service-card'));
+    if (!grid || !filterButtons.length || !cards.length) return;
+
+    function applyFilter(category) {
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.filter === category;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      grid.classList.toggle('is-filtered', category !== 'all');
+
+      const visibleCards = [];
+      cards.forEach((card) => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('is-filtered-out', !match);
+        if (match) {
+          visibleCards.push(card);
+        }
+      });
+
+      if (!prefersReducedMotion && window.gsap && visibleCards.length) {
+        window.gsap.fromTo(
+          visibleCards,
+          { opacity: 0, y: 14, scale: 0.985 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.34,
+            stagger: 0.04,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity'
+          }
+        );
+      }
+
+      if (window.ScrollTrigger) {
+        window.requestAnimationFrame(() => window.ScrollTrigger.refresh());
+      }
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filter || 'all');
+      });
+    });
+
+    document.querySelectorAll('[data-service-filter-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        applyFilter(link.dataset.serviceFilterLink || 'all');
+        closeNavDropdowns();
+      });
+    });
+  }
+
+  initServiceFilters();
+
+  /* ==================== 4. 4-PHASE FLIGHT PROTOCOL CONSOLE ==================== */
+  const PROTOCOL_STAGES = [
+    {
+      badge: 'FASE 01 · APROBACIÓN AERONÁUTICA',
+      detail:
+        'Verificamos zonas restringidas, NOTAM vigentes, pólizas aprobadas por la Junta Aeronáutica Civil y trazamos grillas de vuelo con traslape óptimo antes de despegar.',
+      tags: ['Permiso DGAC', 'Póliza JAC', 'Matriz de Riesgo'],
+      video: 'assets/video/operacion-solar.mp4',
+      poster: 'assets/images/services/fotogrametria-aerea.webp'
+    },
+    {
+      badge: 'FASE 02 · CAPTURA EN TERRENO',
+      detail:
+        'Pilotos RPA con credenciales vigentes ejecutan misiones autónomas o asistidas con posicionamiento RTK/PPK y sensores calibrados en faenas mineras, solares y urbanas.',
+      tags: ['Pilotos RPA DGAC', 'Sensores RGB / IR / LiDAR', 'Telemetría RTK'],
+      video: 'assets/video/service-inspecciones.mp4',
+      poster: 'assets/images/services/inspecciones-aereas.webp'
+    },
+    {
+      badge: 'FASE 03 · PROCESAMIENTO DE INGENIERÍA',
+      detail:
+        'Nuestro equipo técnico procesa las capturas en estaciones dedicadas para generar nubes de puntos clasificadas, mapas radiométricos calibrados y reportes con hallazgos críticos.',
+      tags: ['Ortomosaicos 4K', 'Nubes LAS / DEM', 'Auditoría Térmica'],
+      video: 'assets/video/service-fotogrametria.mp4',
+      poster: 'assets/images/services/termografia-aerea.webp'
+    },
+    {
+      badge: 'FASE 04 · ENTREGA Y SOPORTE',
+      detail:
+        'Entregamos archivos listos para plataformas CAD/GIS y revisión gerencial, asegurando trazabilidad completa para auditorías operacionales y mantenimiento predictivo.',
+      tags: ['CAD / GIS Ready', 'Informe Ejecutivo', 'Soporte Post-Misión'],
+      video: 'assets/video/dronesem-hero.mp4',
+      poster: 'assets/images/hero-drone.webp'
+    }
+  ];
+
+  function initProtocolConsole() {
+    const consoleRoot = document.querySelector('.protocol-console');
+    const stepButtons = Array.from(document.querySelectorAll('[data-protocol-step]'));
+    const videoEl = document.getElementById('protocol-video');
+    const badgeEl = document.getElementById('protocol-stage-badge');
+    const detailEl = document.getElementById('protocol-stage-detail');
+    const tagsEl = document.getElementById('protocol-stage-tags');
+    if (!consoleRoot || !stepButtons.length) return;
+
+    let activeStep = 0;
+    let isVisible = false;
+    let videoLoaded = false;
+
+    function playVideoIfAllowed() {
+      if (!videoEl || prefersReducedMotion || saveData || !isVisible || document.hidden) return;
+      prepareInlineVideo(videoEl);
+      if (!videoLoaded) {
+        videoLoaded = true;
+        videoEl.src = videoEl.dataset.src || PROTOCOL_STAGES[activeStep].video;
+        videoEl.load();
+      }
+      const p = videoEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
+      }
+    }
+
+    function setProtocolStep(stepIndex) {
+      const idx = Number(stepIndex);
+      const stage = PROTOCOL_STAGES[idx];
+      if (!stage || idx === activeStep) return;
+      activeStep = idx;
+
+      stepButtons.forEach((btn) => {
+        const isCurrent = Number(btn.dataset.protocolStep) === idx;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', String(isCurrent));
+      });
+
+      if (badgeEl) badgeEl.textContent = stage.badge;
+      if (detailEl) detailEl.textContent = stage.detail;
+      if (tagsEl) {
+        tagsEl.innerHTML = '';
+        stage.tags.forEach((label) => {
+          const span = document.createElement('span');
+          span.className = 'dark-tag';
+          span.textContent = label;
+          tagsEl.appendChild(span);
+        });
+      }
+
+      if (videoEl) {
+        prepareInlineVideo(videoEl);
+        videoEl.poster = stage.poster;
+        videoEl.dataset.src = stage.video;
+
+        if (!prefersReducedMotion && !saveData) {
+          videoEl.classList.add('is-switching');
+          videoLoaded = true;
+          videoEl.src = stage.video;
+          videoEl.load();
+
+          const done = () => videoEl.classList.remove('is-switching');
+          videoEl.addEventListener('loadeddata', done, { once: true });
+          videoEl.addEventListener('canplay', done, { once: true });
+          window.setTimeout(done, 420);
+
+          if (isVisible && !document.hidden) {
+            const p = videoEl.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {});
+            }
+          }
+        }
+      }
+
+      if (!prefersReducedMotion && window.gsap && detailEl && tagsEl) {
+        window.gsap.fromTo(
+          [badgeEl, detailEl, tagsEl],
+          { opacity: 0.45, y: 6 },
+          { opacity: 1, y: 0, duration: 0.28, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    stepButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setProtocolStep(btn.dataset.protocolStep);
+      });
+    });
+
+    if (videoEl && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible) {
+            playVideoIfAllowed();
+          } else if (videoLoaded) {
+            videoEl.pause();
+          }
+        },
+        { rootMargin: '200px 0px', threshold: 0.05 }
+      );
+      io.observe(consoleRoot);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!videoEl || !videoLoaded) return;
+      if (document.hidden) {
+        videoEl.pause();
+      } else if (isVisible) {
+        playVideoIfAllowed();
+      }
+    });
+  }
+
+  initProtocolConsole();
+
+  /* ==================== 5. AUTO-SLIDING CAROUSELS ==================== */
   class ResponsiveCarousel {
     constructor(root) {
       this.root = root;
@@ -104,6 +695,7 @@
       this.stepPx = 0;
       this.timer = null;
       this.isPaused = false;
+      this.isInView = true;
       this.touchStartX = 0;
       this.touchDeltaX = 0;
 
@@ -120,6 +712,7 @@
       const gap = parseFloat(trackStyle.columnGap || trackStyle.gap) || 0;
       const viewportWidth = this.viewport.getBoundingClientRect().width;
 
+      if (!slideWidth) return;
       this.stepPx = slideWidth + gap;
       const visibleCount = Math.max(1, Math.round((viewportWidth + gap) / this.stepPx));
       this.maxIndex = Math.max(0, this.slides.length - visibleCount);
@@ -155,17 +748,11 @@
       const clamped = this.maxIndex === 0 ? 0 : ((index % (this.maxIndex + 1)) + (this.maxIndex + 1)) % (this.maxIndex + 1);
       this.currentIndex = clamped;
 
-      if (!animate) {
-        this.track.style.transition = 'none';
-      } else {
-        this.track.style.transition = '';
-      }
-
+      this.track.style.transition = animate ? '' : 'none';
       const offset = Math.round(this.currentIndex * this.stepPx);
       this.track.style.transform = `translate3d(-${offset}px, 0, 0)`;
 
       if (!animate) {
-        // Force style flush so subsequent transitions animate cleanly
         void this.track.offsetHeight;
         this.track.style.transition = '';
       }
@@ -189,7 +776,7 @@
       if (prefersReducedMotion || this.autoplayMs <= 0 || this.maxIndex === 0) return;
       this.stopAutoplay();
       this.timer = window.setInterval(() => {
-        if (!this.isPaused && !document.hidden) {
+        if (!this.isPaused && this.isInView && !document.hidden) {
           this.next();
         }
       }, this.autoplayMs);
@@ -236,7 +823,16 @@
         }
       });
 
-      // Touch Swipe Support
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            this.isInView = entries[0].isIntersecting;
+          },
+          { threshold: 0.05 }
+        );
+        io.observe(this.root);
+      }
+
       this.viewport.addEventListener(
         'touchstart',
         (e) => {
@@ -280,17 +876,55 @@
         },
         { passive: true }
       );
+
+      window.addEventListener(
+        'load',
+        () => {
+          this.measure();
+        },
+        { once: true }
+      );
     }
   }
 
   document.querySelectorAll('[data-carousel]').forEach((el) => new ResponsiveCarousel(el));
 
-  /* ==================== 3. SERVICE DETAIL MODAL ==================== */
+  /* ==================== 6. QUICK-SELECT SERVICE CHIPS & CONTACT FORM ==================== */
+  const serviceSelect = document.getElementById('cf-service');
+  const quickChips = Array.from(document.querySelectorAll('[data-quick-service]'));
+
+  function syncQuickChips(selectedValue) {
+    quickChips.forEach((chip) => {
+      const match = chip.dataset.quickService === selectedValue;
+      chip.classList.toggle('is-selected', match);
+      chip.setAttribute('aria-pressed', String(match));
+    });
+  }
+
+  if (quickChips.length && serviceSelect) {
+    quickChips.forEach((chip) => {
+      chip.setAttribute('aria-pressed', String(chip.classList.contains('is-selected')));
+      chip.addEventListener('click', () => {
+        const val = chip.dataset.quickService;
+        if (val) {
+          serviceSelect.value = val;
+          syncQuickChips(val);
+        }
+      });
+    });
+
+    serviceSelect.addEventListener('change', () => {
+      syncQuickChips(serviceSelect.value);
+    });
+  }
+
+  /* ==================== 7. SERVICE DETAIL MODAL (<dialog> + VIDEO) ==================== */
   const SERVICES_DATA = {
     inspecciones: {
       kicker: 'Infraestructura Crítica · AOC 1659 DGAC',
       title: 'Inspecciones Aéreas',
       image: 'assets/images/services/inspecciones-aereas.webp',
+      video: 'assets/video/service-inspecciones.mp4',
       alt: 'Inspección aérea con drones de infraestructura energética y torres en Chile',
       formOption: 'Inspecciones Aéreas',
       summary:
@@ -307,6 +941,7 @@
       kicker: 'Vigilancia y Monitoreo en Tiempo Real',
       title: 'Seguridad y Vigilancia',
       image: 'assets/images/services/seguridad-vigilancia.webp',
+      video: 'assets/video/service-seguridad.mp4',
       alt: 'Vigilancia aérea nocturna con drones en recintos industriales y urbanos',
       formOption: 'Seguridad y Vigilancia',
       summary:
@@ -323,6 +958,7 @@
       kicker: 'RGB · LiDAR · Análisis Multiespectral',
       title: 'Fotogrametría Aérea',
       image: 'assets/images/services/fotogrametria-aerea.webp',
+      video: 'assets/video/service-fotogrametria.mp4',
       alt: 'Levantamiento topográfico y fotogrametría aérea con drones en Chile',
       formOption: 'Fotogrametría Aérea',
       summary:
@@ -339,6 +975,7 @@
       kicker: 'Diagnóstico Radiométrico Aéreo',
       title: 'Termografía Aérea',
       image: 'assets/images/services/termografia-aerea.webp',
+      video: 'assets/video/service-termografia.mp4',
       alt: 'Inspección térmica aérea sobre paneles fotovoltaicos e instalaciones eléctricas',
       formOption: 'Termografía Aérea',
       summary:
@@ -355,6 +992,7 @@
       kicker: 'Apoyo Aéreo Especializado SAR',
       title: 'Búsqueda y Rescate',
       image: 'assets/images/services/busqueda-rescate.webp',
+      video: 'assets/video/service-rescate.mp4',
       alt: 'Operación de búsqueda y rescate en zona de montaña con apoyo aéreo de drones',
       formOption: 'Búsqueda y Rescate',
       summary:
@@ -367,59 +1005,13 @@
       ],
       industries: ['Emergencias', 'Alta Montaña', 'Municipios', 'Faenas Remotas']
     },
-    cableado: {
-      kicker: 'Tendido Hilo Guía con Drones',
-      title: 'Cableado con dron',
-      image: 'assets/images/services/cableado-dron.webp',
-      alt: 'Tendido de hilo guía con dron en líneas de distribución y transmisión eléctrica',
-      formOption: 'Cableado con dron',
-      summary:
-        'Tendido aéreo seguro y eficiente de hilo guía en líneas de distribución y transmisión eléctrica, sorteando quebradas, ríos, carreteras o zonas boscosas sin impacto ambiental innecesario.',
-      deliverables: [
-        'Lanzamiento controlado de hilo guía entre torres y postes de difícil acceso.',
-        'Reducción drástica de tiempos de ejecución y exposición de cuadrillas en altura.',
-        'Menor intervención de vegetación y terrenos protegidos.',
-        'Planificación aeronáutica dedicada bajo normativa DGAC vigente.'
-      ],
-      industries: ['Transmisión Eléctrica', 'Distribución', 'Telecomunicaciones', 'Ingeniería']
-    },
-    tecnico: {
-      kicker: 'Soporte Técnico y Arriendo RPA',
-      title: 'Servicio técnico',
-      image: 'assets/images/services/servicio-tecnico.webp',
-      alt: 'Mantenimiento técnico especializado y calibración de drones industriales',
-      formOption: 'Servicio técnico y Arriendo',
-      summary:
-        'Diagnóstico, mantención preventiva, calibración de sensores y soporte técnico especializado para flotas profesionales, junto con arriendo de drones industriales y pilotos RPA certificados.',
-      deliverables: [
-        'Mantenimiento preventivo, diagnóstico electrónico y actualización de firmware.',
-        'Calibración de IMU, brújula, gimbals y sensores multiespectrales/térmicos.',
-        'Arriendo de drones profesionales industriales con o sin piloto RPA certificado.',
-        'Asesoría técnica en configuración y cumplimiento de registro ante la DGAC.'
-      ],
-      industries: ['Empresas Operadoras', 'Minería', 'Ingeniería', 'Contratistas']
-    },
-    academia: {
-      kicker: 'Formación Aeronáutica RPA DGAC',
-      title: 'Academia de Drones',
-      image: 'assets/images/services/academia-drones.webp',
-      alt: 'Entrenamiento profesional de pilotos RPA en la Academia de Drones de Dronesem',
-      formOption: 'Academia de Drones',
-      summary:
-        'Capacitación profesional teórica y práctica orientada a empresas y futuros pilotos, entregando formación rigurosa para la obtención de certificación de operador RPA ante la DGAC.',
-      deliverables: [
-        'Preparación integral para credencial y certificación de operador RPA DGAC.',
-        'Instrucción práctica de vuelo seguro en terreno con equipos profesionales.',
-        'Capacitación corporativa a medida para equipos de ingeniería y operaciones.',
-        'Énfasis en normativa aeronáutica chilena, gestión de riesgo y seguridad operacional.'
-      ],
-      industries: ['Profesionales', 'Equipos Corporativos', 'Ingeniería', 'Instituciones']
-    }
   };
 
   const modal = document.getElementById('service-modal');
   const modalCloseBtn = document.getElementById('modal-close');
   const modalImage = document.getElementById('modal-image');
+  const modalVideo = document.getElementById('modal-video');
+  const modalVideoToggle = document.getElementById('modal-video-toggle');
   const modalKicker = document.getElementById('modal-kicker');
   const modalTitle = document.getElementById('modal-title');
   const modalSummary = document.getElementById('modal-summary');
@@ -427,14 +1019,62 @@
   const modalIndustries = document.getElementById('modal-industries');
   const modalWaCta = document.getElementById('modal-wa-cta');
   const modalContactCta = document.getElementById('modal-contact-cta');
-  const serviceSelect = document.getElementById('cf-service');
 
   let lastTriggerBtn = null;
   let activeServiceKey = null;
+  let isModalClosing = false;
+
+  function syncModalVideoToggle(paused) {
+    if (!modalVideoToggle) return;
+    modalVideoToggle.setAttribute('aria-pressed', String(paused));
+    modalVideoToggle.setAttribute('aria-label', paused ? 'Reproducir video del servicio' : 'Pausar video del servicio');
+  }
+
+  function stopModalVideo() {
+    if (!modalVideo) return;
+    modalVideo.pause();
+    modalVideo.classList.remove('is-ready');
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+    if (modalVideoToggle) {
+      modalVideoToggle.hidden = true;
+    }
+  }
+
+  function loadModalVideo(videoSrc) {
+    if (!modalVideo) return;
+    stopModalVideo();
+    if (!videoSrc || prefersReducedMotion || saveData) return;
+
+    prepareInlineVideo(modalVideo);
+    modalVideo.src = videoSrc;
+    modalVideo.load();
+
+    const onReady = () => {
+      modalVideo.classList.add('is-ready');
+    };
+    modalVideo.addEventListener('loadeddata', onReady, { once: true });
+    modalVideo.addEventListener('canplay', onReady, { once: true });
+    modalVideo.addEventListener('playing', onReady, { once: true });
+
+    const playPromise = modalVideo.play();
+    if (modalVideoToggle) {
+      modalVideoToggle.hidden = false;
+      syncModalVideoToggle(false);
+    }
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        syncModalVideoToggle(true);
+      });
+    }
+  }
 
   function openServiceModal(key, triggerBtn) {
     const data = SERVICES_DATA[key];
     if (!modal || !data) return;
+
+    isModalClosing = false;
+    modal.classList.remove('is-closing');
 
     activeServiceKey = key;
     lastTriggerBtn = triggerBtn || null;
@@ -463,16 +1103,31 @@
     const waText = `Hola, quiero mas información sobre ${data.title}`;
     modalWaCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
+    document.documentElement.classList.add('modal-open');
     if (typeof modal.showModal === 'function') {
       modal.showModal();
     } else {
       modal.setAttribute('open', '');
     }
+
+    loadModalVideo(data.video);
+
+    if (!prefersReducedMotion && window.gsap) {
+      const items = modalDeliverables.querySelectorAll('li');
+      window.gsap.fromTo(
+        items,
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.28, stagger: 0.04, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+    }
   }
 
-  function closeServiceModal() {
-    if (!modal) return;
-    if (typeof modal.close === 'function') {
+  function finishModalClose() {
+    stopModalVideo();
+    document.documentElement.classList.remove('modal-open');
+    modal.classList.remove('is-closing');
+    isModalClosing = false;
+    if (typeof modal.close === 'function' && modal.open) {
       modal.close();
     } else {
       modal.removeAttribute('open');
@@ -481,6 +1136,29 @@
       lastTriggerBtn.focus();
       lastTriggerBtn = null;
     }
+  }
+
+  function closeServiceModal() {
+    if (!modal || isModalClosing) return;
+    if (prefersReducedMotion || !modal.open) {
+      finishModalClose();
+      return;
+    }
+    isModalClosing = true;
+    modal.classList.add('is-closing');
+    window.setTimeout(finishModalClose, 175);
+  }
+
+  if (modalVideoToggle && modalVideo) {
+    modalVideoToggle.addEventListener('click', () => {
+      if (modalVideo.paused) {
+        modalVideo.play().catch(() => {});
+        syncModalVideoToggle(false);
+      } else {
+        modalVideo.pause();
+        syncModalVideoToggle(true);
+      }
+    });
   }
 
   document.querySelectorAll('[data-open-service]').forEach((btn) => {
@@ -499,6 +1177,10 @@
         closeServiceModal();
       }
     });
+    modal.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeServiceModal();
+    });
   }
 
   if (modalContactCta) {
@@ -506,6 +1188,7 @@
       const data = SERVICES_DATA[activeServiceKey];
       if (serviceSelect && data && data.formOption) {
         serviceSelect.value = data.formOption;
+        syncQuickChips(data.formOption);
       }
       closeServiceModal();
       const contactSection = document.getElementById('contacto');
@@ -519,10 +1202,17 @@
     });
   }
 
-  /* ==================== 4. CONTACT FORM (WHATSAPP + MAILTO) ==================== */
+  /* ==================== 8. CONTACT FORM (WHATSAPP + MAILTO) ==================== */
   const contactForm = document.getElementById('contact-form');
   const sendEmailBtn = document.getElementById('send-email-btn');
   const formFeedback = document.getElementById('form-feedback');
+
+  function showFeedback(text, isError = false) {
+    if (!formFeedback) return;
+    formFeedback.textContent = text;
+    formFeedback.classList.toggle('is-error', isError);
+    formFeedback.classList.toggle('is-success', !isError);
+  }
 
   function getValidatedFormData() {
     if (!contactForm) return null;
@@ -545,13 +1235,6 @@
     }
 
     return { name, company, email, service, message };
-  }
-
-  function showFeedback(text, isError = false) {
-    if (!formFeedback) return;
-    formFeedback.textContent = text;
-    formFeedback.classList.toggle('is-error', isError);
-    formFeedback.classList.toggle('is-success', !isError);
   }
 
   if (contactForm) {
@@ -582,20 +1265,20 @@
 
       const subject = `Cotización ${data.service} — ${data.name}${data.company ? ` (${data.company})` : ''}`;
       const body = [
-        `Hola equipo de Dronesem,`,
-        ``,
+        'Hola equipo de Dronesem,',
+        '',
         `Nombre: ${data.name}`,
         data.company ? `Empresa: ${data.company}` : null,
         `Correo de contacto: ${data.email}`,
         `Servicio de interés: ${data.service}`,
-        ``,
-        `Detalle del proyecto:`,
+        '',
+        'Detalle del proyecto:',
         data.message
       ]
         .filter((line) => line !== null)
         .join('\n');
 
-      showFeedback('Abriendo tu cliente de correo hacia contacto@dronesem.cl...', false);
+      showFeedback('Abriendo tu cliente de correo hacia dronesemspa@gmail.com...', false);
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
