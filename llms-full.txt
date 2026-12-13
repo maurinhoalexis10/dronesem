@@ -2,7 +2,7 @@
 
 > URL Canónica: https://dronesem.cl/
 > Certificación Oficial: AOC 1659 otorgada por la DGAC (Dirección General de Aeronáutica Civil de Chile)
-> Contacto Directo: contacto@dronesem.cl | +56 9 4759 5443 | @dronesem.spa
+> Contacto Directo: dronesemspa@gmail.com | +56 9 2382 4687 | @dronesem.spa
 
 ## Acerca de Dronesem
 En Dronesem somos una empresa líder en servicios con drones en Chile, especializada en soluciones aéreas avanzadas para industrias como minería, energía, construcción, seguridad, agricultura y medio ambiente. Contamos con certificación AOC 1659 otorgada por la DGAC, lo que garantiza operaciones seguras, reguladas y bajo altos estándares de calidad. Nuestro equipo combina experiencia técnica, innovación y tecnología de última generación para entregar resultados precisos, eficientes y confiables.
@@ -15,10 +15,7 @@ Ofrecemos servicios con drones profesionales e industriales en Chile, diseñados
 3. **Termografía Aérea:** Detección radiométrica de puntos calientes, anomalías eléctricas y pérdidas térmicas en parques fotovoltaicos, líneas de alta tensión e instalaciones industriales.
 4. **Seguridad, Vigilancia y Filmación Aérea:** Monitoreo perimetral en tiempo real, vigilancia aérea para recintos industriales y filmación aérea profesional en alta definición.
 5. **Búsqueda y Rescate (SAR):** Soporte aéreo rápido en zonas de difícil acceso o cordillera mediante cámaras zoom óptico y sensores térmicos.
-6. **Cableado con Dron (Tendido de Hilo Guía):** Instalación aérea segura y eficiente de hilo guía en líneas de distribución y transmisión eléctrica sobre quebradas, ríos o terrenos complejos.
-7. **Agricultura de Precisión:** Análisis multiespectral de cultivos, índices vegetacionales (NDVI) y monitoreo hídrico para optimizar rendimientos agrícolas.
-8. **Arriendo de Drones, Pilotos RPA y Servicio Técnico:** Arriendo de equipamiento RPA industrial con pilotos certificados DGAC, además de soporte técnico y mantenimiento especializado.
-9. **Academia de Drones:** Capacitación profesional mediante cursos de drones y formación para la certificación de operador RPA ante la DGAC.
+6. **Agricultura de Precisión:** Análisis multiespectral de cultivos, índices vegetacionales (NDVI) y monitoreo hídrico para optimizar rendimientos agrícolas.
 
 ## Normativa Aeronáutica Chilena (DGAC / JAC)
 Bajo la Normativa Aeronáutica Chilena vigente, todos los equipos drones que operan comercialmente deben cumplir los siguientes requisitos obligatorios:
@@ -29,8 +26,12 @@ Bajo la Normativa Aeronáutica Chilena vigente, todos los equipos drones que ope
 
 El incumplimiento de esta normativa puede conllevar sanciones que incluyen presidio menor y multas que van desde las 50 hasta las 500 UTM. Dronesem opera bajo Certificación AOC 1659 garantizando cumplimiento integral en cada misión.
 
+## Clientes y Blog
+- Sectores de trabajo: minería, energía, construcción, seguridad, agricultura y medio ambiente.
+- Blog con guías sobre inspecciones aéreas, termografía y búsqueda y rescate.
+
 ## Contacto y Cotizaciones
-- **Correo:** contacto@dronesem.cl
-- **WhatsApp Directo:** https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n
-- **Teléfono:** +56 9 4759 5443 (9 4759 5443)
+- **Correo:** dronesemspa@gmail.com
+- **WhatsApp Directo:** https://wa.me/56923824687?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n
+- **Teléfono:** +56 9 2382 4687 (9 2382 4687)
 - **Instagram:** https://www.instagram.com/dronesem.spa/
