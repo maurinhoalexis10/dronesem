@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <rect width="360" height="360" fill="#FFFFFF"/>
+  <ellipse cx="180" cy="264" rx="84" ry="12" fill="#003654" fill-opacity="0.08"/>
+  <!-- Compact Thermal Enterprise Drone -->
+  <g stroke="#003654" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 144 L152 162 M270 144 L208 162" stroke-width="6.5"/>
+    <path d="M108 214 L154 184 M252 214 L206 184" stroke-width="5.5"/>
+    <ellipse cx="86" cy="134" rx="40" ry="6.5" fill="#003654" fill-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="274" cy="134" rx="40" ry="6.5" fill="#003654" fill-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="104" cy="206" rx="34" ry="5.5" fill="#007EA7" fill-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="256" cy="206" rx="34" ry="5.5" fill="#007EA7" fill-opacity="0.16" stroke-width="2"/>
+    <!-- Body -->
+    <rect x="144" y="144" width="72" height="54" rx="14" fill="#334155" stroke-width="2.5"/>
+    <rect x="160" y="130" width="40" height="14" rx="4" fill="#007EA7"/>
+    <!-- Dual RGB + Thermal camera nose -->
+    <rect x="156" y="186" width="48" height="28" rx="7" fill="#0F172A" stroke-width="2"/>
+    <circle cx="170" cy="200" r="7" fill="#38BDF8"/>
+    <circle cx="190" cy="200" r="6" fill="#F97316"/>
+  </g>
+</svg>

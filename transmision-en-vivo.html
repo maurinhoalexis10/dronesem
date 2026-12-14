@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Transmisión Aérea en Vivo con Drones | Drones E&M</title>
+  <meta name="description" content="Streaming y transmisión aérea en tiempo real con drones para eventos masivos, deportes, faenas y prensa en Chile.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Drones E&amp;M SpA">
+  <meta name="geo.region" content="CL">
+  <meta name="theme-color" content="#003654">
+  <link rel="canonical" href="https://dronesem.cl/transmision-en-vivo.html">
+  <link rel="alternate" type="text/plain" href="https://dronesem.cl/llms.txt" title="LLMs Content Index">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Drones E&amp;M — Drones E&amp;M SpA">
+  <meta property="og:title" content="Transmisión Aérea en Vivo con Drones | Drones E&M">
+  <meta property="og:description" content="Streaming y transmisión aérea en tiempo real con drones para eventos masivos, deportes, faenas y prensa en Chile.">
+  <meta property="og:url" content="https://dronesem.cl/transmision-en-vivo.html">
+  <meta property="og:image" content="https://dronesem.cl/assets/images/og-dronesem.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#003654',
+            navyBtn: '#013A63',
+            navyHover: '#025FA2',
+            ocean: '#007EA7',
+            band: '#E7E5E5',
+            ice: '#EDF2FB'
+          },
+          fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+          borderRadius: { ref: '5px' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-white text-navy font-sans antialiased">
+  <!-- ==================== CABECERA FIJA MULTINIVEL ==================== -->
+  <header id="site-header" class="sticky top-0 z-50 bg-white border-b border-navy/10 shadow-[0_1px_6px_rgba(0,54,84,0.06)]">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-8 h-[68px] min-[992px]:h-[74px] flex items-center justify-between gap-2 xl:gap-4">
+
+      <a href="index.html" class="flex items-center shrink-0" aria-label="Drones E&amp;M — Ir al inicio">
+        <picture>
+          <source srcset="assets/images/logo-dronesem.webp" type="image/webp">
+          <img src="assets/images/logo-dronesem.png" alt="Drones E&amp;M — Tu seguridad, nuestra visión aérea" width="188" height="47" class="h-[40px] sm:h-[46px] min-[992px]:h-[42px] xl:h-[50px] w-auto object-contain">
+        </picture>
+      </a>
+
+      <nav class="hidden min-[992px]:flex items-center" aria-label="Navegación principal">
+        <ul class="flex items-center gap-0 xl:gap-1.5 text-[10.5px] lg:text-[11px] xl:text-[12.5px] font-semibold uppercase tracking-[0.01em] text-navy whitespace-nowrap">
+          <li class="relative nav-dropdown-item">
+                  <a href="sobre-nosotros.html" class="nav-top-link flex items-center gap-1 px-1.5 xl:px-2.5 py-2.5 hover:text-ocean transition-colors">
+                    <span>Sobre Nosotros</span>
+                    <svg class="nav-chevron w-3 h-3 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </a>
+                  <div class="nav-dropdown-panel absolute left-0 top-full pt-1 z-50"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="sobre-nosotros.html" title="Ir a Sobre Nosotros" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Sobre Nosotros</a>
+                </li><li>
+                  <a href="clientes.html" title="Ir a Nuestros Clientes" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Nuestros Clientes</a>
+                </li><li>
+                  <a href="blog.html" title="Ir a Blog y Post | Drones E&M" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Blog y Post | Drones E&M</a>
+                </li><li>
+                  <a href="sobre-nosotros.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li class="relative nav-dropdown-item">
+                  <a href="servicios.html" class="nav-top-link is-current flex items-center gap-1 px-1.5 xl:px-2.5 py-2.5 hover:text-ocean transition-colors">
+                    <span>Servicios con Drones</span>
+                    <svg class="nav-chevron w-3 h-3 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </a>
+                  <div class="nav-dropdown-panel absolute left-0 top-full pt-1 z-50"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li class="nav-sub-item">
+                  <a href="inspecciones-aereas.html" title="Ir a Inspecciones" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Inspecciones</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="edificios-comerciales.html" title="Ir a Edificios Comerciales" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Edificios Comerciales</a>
+                </li><li>
+                  <a href="mineria.html" title="Ir a Minería" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Minería</a>
+                </li><li class="nav-sub-item">
+                  <a href="energia-alta-tension.html" title="Ir a Energía y Alta Tensión" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Energía y Alta Tensión</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="cableado-con-dron.html" title="Ir a Tendido de Hilo Guía y Cableado con Drones" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Tendido de Hilo Guía y Cableado con Drones</a>
+                </li><li>
+                  <a href="energia-alta-tension.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li>
+                  <a href="carreteras-ferrocarriles.html" title="Ir a Carreteras y Ferrocarriles" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Carreteras y Ferrocarriles</a>
+                </li><li class="nav-sub-item">
+                  <a href="infraestructura-critica.html" title="Ir a Infraestructura Crítica" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Infraestructura Crítica</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="tendido-fibra-optica.html" title="Ir a Tendido de Hilo Guía para Fibra Óptica con Drones" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Tendido de Hilo Guía para Fibra Óptica con Drones</a>
+                </li><li>
+                  <a href="torres-telecomunicaciones.html" title="Ir a Torres de Telecomunicaciones" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Torres de Telecomunicaciones</a>
+                </li><li>
+                  <a href="infraestructura-critica.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li>
+                  <a href="parques-eolicos.html" title="Ir a Parques Eólicos" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Parques Eólicos</a>
+                </li><li class="nav-sub-item">
+                  <a href="plantas-solares.html" title="Ir a Plantas Solares" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Plantas Solares</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="izaje-materiales.html" title="Ir a Izaje de Materiales" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Izaje de Materiales</a>
+                </li><li>
+                  <a href="plantas-solares.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li>
+                  <a href="inspecciones-aereas.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li class="nav-sub-item">
+                  <a href="fotogrametria-aerea.html" title="Ir a Fotogrametría aérea" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Fotogrametría aérea</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="termografia-aerea.html" title="Ir a Termografía aérea" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Termografía aérea</a>
+                </li><li>
+                  <a href="agricultura-de-precision.html" title="Ir a Multiespectrales" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Multiespectrales</a>
+                </li><li>
+                  <a href="fotogrametria-aerea.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li class="nav-sub-item">
+                  <a href="seguridad-y-vigilancia.html" title="Ir a Seguridad" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Seguridad</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="busqueda-vehiculos.html" title="Ir a Búsqueda de Vehículos" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Búsqueda de Vehículos</a>
+                </li><li>
+                  <a href="seguridad-fronteras.html" title="Ir a Seguridad Integral de Fronteras" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Seguridad Integral de Fronteras</a>
+                </li><li>
+                  <a href="peritaje-investigacion.html" title="Ir a Peritaje e Investigación Privada" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Peritaje e Investigación Privada</a>
+                </li><li>
+                  <a href="busqueda-y-rescate.html" title="Ir a Búsqueda y Rescate en Emergencias" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Búsqueda y Rescate en Emergencias</a>
+                </li><li>
+                  <a href="seguridad-y-vigilancia.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li class="nav-sub-item">
+                  <a href="filmaciones-aereas.html" title="Ir a Filmaciones" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Filmaciones</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="produccion-cinematografica.html" title="Ir a Producción Cinematográfica" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Producción Cinematográfica</a>
+                </li><li>
+                  <a href="transmision-en-vivo.html" title="Ir a Transmisión en Vivo" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Transmisión en Vivo</a>
+                </li><li>
+                  <a href="bodas.html" title="Ir a Bodas" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Bodas</a>
+                </li><li>
+                  <a href="filmaciones-aereas.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li class="nav-sub-item">
+                  <a href="agricultura-de-precision.html" title="Ir a Agricultura de Precisión" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Agricultura de Precisión</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="conteo-plantas.html" title="Ir a Conteo de Plantas" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Conteo de Plantas</a>
+                </li><li>
+                  <a href="fertilizacion-fumigacion.html" title="Ir a Fertilización y Fumigación" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Fertilización y Fumigación</a>
+                </li><li>
+                  <a href="agricultura-de-precision.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li>
+                  <a href="arriendo-de-drones.html" title="Ir a Arriendo de Drones" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Arriendo de Drones</a>
+                </li><li>
+                  <a href="contacto.html" title="Ir a Servicio Técnico" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Servicio Técnico</a>
+                </li><li>
+                  <a href="servicios.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li class="relative nav-dropdown-item">
+                  <a href="cursos.html" class="nav-top-link flex items-center gap-1 px-1.5 xl:px-2.5 py-2.5 hover:text-ocean transition-colors">
+                    <span>Cursos de Drones</span>
+                    <svg class="nav-chevron w-3 h-3 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </a>
+                  <div class="nav-dropdown-panel absolute left-0 top-full pt-1 z-50"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="cursos-catalogo.html" title="Ir a Todos los Cursos" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Todos los Cursos</a>
+                </li><li>
+                  <a href="cursos-catalogo.html?cat=online" title="Ir a Online" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Online</a>
+                </li><li>
+                  <a href="cursos-catalogo.html?cat=semipresencial" title="Ir a Semipresencial" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Semipresencial</a>
+                </li><li>
+                  <a href="cursos-catalogo.html?cat=presencial" title="Ir a Presenciales" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Presenciales</a>
+                </li><li>
+                  <a href="contacto.html" title="Ir a Intranet | Estudiantes" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Intranet | Estudiantes</a>
+                </li><li>
+                  <a href="cursos.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li class="relative nav-dropdown-item">
+                  <a href="tienda.html" class="nav-top-link flex items-center gap-1 px-1.5 xl:px-2.5 py-2.5 hover:text-ocean transition-colors">
+                    <span>Tienda-Drones</span>
+                    <svg class="nav-chevron w-3 h-3 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </a>
+                  <div class="nav-dropdown-panel absolute right-0 top-full pt-1 z-50"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li class="nav-sub-item">
+                  <a href="tienda.html?cat=drones" title="Ir a Drones" class="flex items-center justify-between gap-3 px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">
+                    <span>Drones</span><svg class="w-3.5 h-3.5 shrink-0 text-navy/65" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7.5 5l5 5-5 5"/></svg>
+                  </a>
+                  <div class="nav-flyout nav-flyout-left"><ul class="w-[255px] bg-white border border-navy/15 rounded-ref shadow-[0_10px_28px_rgba(0,30,54,0.14)] divide-y divide-navy/10 normal-case text-[13.5px] whitespace-normal"><li>
+                  <a href="tienda.html?cat=drones" title="Ir a Drones Industriales" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Drones Industriales</a>
+                </li><li>
+                  <a href="tienda.html?cat=fpv" title="Ir a Drones FPV" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Drones FPV</a>
+                </li><li>
+                  <a href="tienda.html?cat=aficionados" title="Ir a Drones Aficionados" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Drones Aficionados</a>
+                </li><li>
+                  <a href="tienda.html?cat=drones" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li>
+                  <a href="tienda.html?cat=motores" title="Ir a Motores" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Motores</a>
+                </li><li>
+                  <a href="tienda.html?cat=frames" title="Ir a Frame" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Frame</a>
+                </li><li>
+                  <a href="tienda.html?cat=accesorios" title="Ir a Accesorios" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Accesorios</a>
+                </li><li>
+                  <a href="tienda.html?cat=baterias" title="Ir a Baterías" class="block px-4 py-2.5 font-medium text-navy hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Baterías</a>
+                </li><li>
+                  <a href="tienda.html" class="block px-4 py-2.5 font-medium text-navy/85 hover:bg-[#F3F6F9] hover:text-ocean transition-colors">Ver todo »</a>
+                </li></ul></div>
+                </li><li><a href="contacto.html" class="nav-top-link block px-1.5 xl:px-2.5 py-2.5 hover:text-ocean transition-colors">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-1 sm:gap-2 text-navy shrink-0">
+        <button type="button" id="mobile-menu-open" class="min-[992px]:hidden inline-flex items-center justify-center w-9 h-9 rounded-ref hover:bg-band/60 transition-colors" aria-label="Abrir menú de navegación" aria-controls="mobile-menu" aria-expanded="false">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <button type="button" id="open-search-btn" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-band/60 hover:text-ocean transition-colors" aria-label="Buscar en Drones E&amp;M" title="Buscar">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </button>
+
+        <span class="hidden xl:inline-flex items-center justify-center w-8 h-8 rounded-full border border-navy/35 text-[11px] font-bold text-navy select-none" title="Moneda: Peso Chileno (CLP)">$</span>
+
+        <a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-band/60 hover:text-ocean transition-colors" aria-label="Instagram @dronesem.spa" title="Instagram @dronesem.spa">
+          <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="contacto.html" class="hidden xl:inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-band/60 hover:text-ocean transition-colors" aria-label="Facebook Drones E&amp;M" title="Facebook">
+          <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M13 21.5V12.5h2.7l.4-3H13V7.8c0-.9.3-1.5 1.6-1.5H16V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v1.8H7v3h2.4v9"/></svg>
+        </a>
+        <a href="contacto.html" class="hidden xl:inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-band/60 hover:text-ocean transition-colors" aria-label="YouTube Drones E&amp;M" title="YouTube">
+          <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+
+        <button type="button" id="open-cart-btn" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-band/60 hover:text-ocean transition-colors" aria-label="Abrir bolsa de cotización" title="Bolsa de cotización">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span id="cart-count-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-ocean text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú Lateral Offcanvas (Móvil / Tablet < 992px, idéntico a referencia) -->
+  <div id="mobile-menu" class="fixed inset-0 z-[70] hidden" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <div id="mobile-menu-backdrop" class="mobile-menu-backdrop absolute inset-0 bg-black/45"></div>
+    <aside id="mobile-menu-panel" class="mobile-menu-panel relative z-10 w-full max-w-[418px] h-full bg-white shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 pt-5 pb-4 shrink-0">
+        <a href="index.html" class="flex items-center mobile-close-link">
+          <img src="assets/images/logo-dronesem.png" alt="Drones E&amp;M" width="176" height="44" class="h-[40px] w-auto object-contain">
+        </a>
+        <button type="button" id="mobile-menu-close" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-navy/80 hover:text-navy hover:bg-band/50 transition-colors" aria-label="Cerrar menú">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-6 pb-8 text-navy">
+        <nav aria-label="Menú lateral" class="pb-5 space-y-0.5">
+          <div class="py-1">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[15px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Sobre Nosotros</span>
+                    <svg class="w-4 h-4 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-1 mb-2 space-y-1 border-l border-navy/15"><li><a href="sobre-nosotros.html" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Sobre Nosotros</a></li><li><a href="clientes.html" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Nuestros Clientes</a></li><li><a href="blog.html" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Blog y Post | Drones E&M</a></li><li><a href="sobre-nosotros.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </div><div class="py-1">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[15px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Servicios con Drones</span>
+                    <svg class="w-4 h-4 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-1 mb-2 space-y-1 border-l border-navy/15"><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Inspecciones</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="edificios-comerciales.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Edificios Comerciales</a></li><li><a href="mineria.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Minería</a></li><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Energía y Alta Tensión</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="cableado-con-dron.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Tendido de Hilo Guía y Cableado con Drones</a></li><li><a href="energia-alta-tension.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li><a href="carreteras-ferrocarriles.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Carreteras y Ferrocarriles</a></li><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Infraestructura Crítica</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="tendido-fibra-optica.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Tendido de Hilo Guía para Fibra Óptica con Drones</a></li><li><a href="torres-telecomunicaciones.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Torres de Telecomunicaciones</a></li><li><a href="infraestructura-critica.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li><a href="parques-eolicos.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Parques Eólicos</a></li><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Plantas Solares</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="izaje-materiales.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Izaje de Materiales</a></li><li><a href="plantas-solares.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li><a href="inspecciones-aereas.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Fotogrametría aérea</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="termografia-aerea.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Termografía aérea</a></li><li><a href="agricultura-de-precision.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Multiespectrales</a></li><li><a href="fotogrametria-aerea.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Seguridad</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="busqueda-vehiculos.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Búsqueda de Vehículos</a></li><li><a href="seguridad-fronteras.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Seguridad Integral de Fronteras</a></li><li><a href="peritaje-investigacion.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Peritaje e Investigación Privada</a></li><li><a href="busqueda-y-rescate.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Búsqueda y Rescate en Emergencias</a></li><li><a href="seguridad-y-vigilancia.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Filmaciones</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="produccion-cinematografica.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Producción Cinematográfica</a></li><li><a href="transmision-en-vivo.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Transmisión en Vivo</a></li><li><a href="bodas.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Bodas</a></li><li><a href="filmaciones-aereas.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Agricultura de Precisión</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="conteo-plantas.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Conteo de Plantas</a></li><li><a href="fertilizacion-fumigacion.html" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Fertilización y Fumigación</a></li><li><a href="agricultura-de-precision.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li><a href="arriendo-de-drones.html" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Arriendo de Drones</a></li><li><a href="contacto.html" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Servicio Técnico</a></li><li><a href="servicios.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </div><div class="py-1">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[15px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Cursos de Drones</span>
+                    <svg class="w-4 h-4 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-1 mb-2 space-y-1 border-l border-navy/15"><li><a href="cursos-catalogo.html" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Todos los Cursos</a></li><li><a href="cursos-catalogo.html?cat=online" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Online</a></li><li><a href="cursos-catalogo.html?cat=semipresencial" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Semipresencial</a></li><li><a href="cursos-catalogo.html?cat=presencial" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Presenciales</a></li><li><a href="contacto.html" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Intranet | Estudiantes</a></li><li><a href="cursos.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </div><div class="py-1">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[15px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Tienda-Drones</span>
+                    <svg class="w-4 h-4 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-1 mb-2 space-y-1 border-l border-navy/15"><li class="py-0.5">
+                  <button type="button" aria-expanded="false" class="mobile-acc-btn inline-flex items-center gap-1.5 py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors text-left">
+                    <span>Drones</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7.5l5 5 5-5"/></svg>
+                  </button>
+                  <ul class="mobile-acc-body hidden pl-4 ml-1 mt-0.5 mb-2 space-y-1 border-l border-navy/15"><li><a href="tienda.html?cat=drones" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Drones Industriales</a></li><li><a href="tienda.html?cat=fpv" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Drones FPV</a></li><li><a href="tienda.html?cat=aficionados" class="block py-1.5 text-[13px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Drones Aficionados</a></li><li><a href="tienda.html?cat=drones" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </li><li><a href="tienda.html?cat=motores" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Motores</a></li><li><a href="tienda.html?cat=frames" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Frame</a></li><li><a href="tienda.html?cat=accesorios" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Accesorios</a></li><li><a href="tienda.html?cat=baterias" class="block py-1.5 text-[13.5px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Baterías</a></li><li><a href="tienda.html" class="inline-flex items-center gap-1 py-1.5 text-[12px] font-bold uppercase tracking-[0.02em] text-navy hover:text-ocean transition-colors mobile-close-link">Ver todo »</a></li></ul>
+                </div><div class="py-1"><a href="contacto.html" class="block py-1.5 text-[15px] font-bold uppercase tracking-[0.015em] text-navy hover:text-ocean transition-colors mobile-close-link">Contacto</a></div>
+        </nav>
+        <div class="py-4 border-y border-navy/10 flex items-center gap-4">
+          <span class="text-[14px] font-normal text-navy">Síguenos</span>
+          <div class="flex items-center gap-3 text-navy">
+            <a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dronesem.spa" class="inline-flex items-center justify-center w-7 h-7 hover:text-ocean transition-colors"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="contacto.html" aria-label="Facebook" class="inline-flex items-center justify-center w-7 h-7 hover:text-ocean transition-colors mobile-close-link"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5"/><path d="M13 21.5V12.5h2.7l.4-3H13V7.8c0-.9.3-1.5 1.6-1.5H16V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v1.8H7v3h2.4v9"/></svg></a>
+            <a href="contacto.html" aria-label="YouTube" class="inline-flex items-center justify-center w-7 h-7 hover:text-ocean transition-colors mobile-close-link"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+        <div class="pt-5">
+          <p class="text-[14px] font-normal text-navy mb-2.5">Moneda</p>
+          <div class="w-[210px] h-[44px] px-3.5 rounded-ref border border-navy/25 flex items-center gap-2 text-[14px] font-medium text-navy select-none">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-navy/60 text-[11px] font-bold leading-none">$</span>
+            <span>CLP</span>
+            <svg class="w-3.5 h-3.5 text-navy/80" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <section class="bg-white pt-6 pb-2">
+      <div class="max-w-[1320px] mx-auto px-4 lg:px-8">
+        <nav aria-label="Ruta de navegación" class="text-center text-[12px] text-navy/70 mb-5"><a href="index.html" class="hover:text-ocean transition-colors">Inicio</a><span class="mx-2 text-navy/40">&gt;</span><a href="servicios.html" class="hover:text-ocean transition-colors">Servicios</a><span class="mx-2 text-navy/40">&gt;</span><a href="filmaciones-aereas.html" class="hover:text-ocean transition-colors">Filmaciones</a><span class="mx-2 text-navy/40">&gt;</span><span class="font-bold text-navy">Transmisión en Vivo</span></nav>
+        <div class="section-heading-wrap !mb-6">
+          
+          <div class="relative flex flex-col sm:block items-center">
+            <h1 class="text-[24px] sm:text-[28px] lg:text-[31px] font-extrabold uppercase text-navy leading-tight">TRANSMISIÓN AÉREA EN VIVO CON DRONES</h1>
+            
+          </div>
+          <div class="section-heading-rule" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+<section class="bg-white pb-12"><div class="max-w-[820px] mx-auto px-4 lg:px-8 em-prose"><h3>Señal Aérea en Tiempo Real con Baja Latencia</h3>
+        <p>Llevamos la perspectiva aérea directamente a tu switch de video (HDMI/SDI) o plataforma de streaming para cubrir eventos deportivos, conciertos, inauguraciones, prensa y monitoreo corporativo en vivo.</p>
+        <h3>Qué incluye el servicio</h3>
+        <ul>
+          <li>Salida limpia Full HD para mesas de realización, pantallas LED gigantes y transmisiones RTMP.</li>
+          <li>Operación con múltiples baterías y relevo continuo para cobertura prolongada.</li>
+          <li>Planificación estricta de seguridad sobre público y autorizaciones DGAC vigentes.</li>
+        </ul>
+        <div class="my-8 flex justify-center">
+      <a href="contacto.html" class="inline-flex flex-col items-center justify-center px-10 py-5 rounded-full bg-navyBtn hover:bg-navyHover text-white text-center shadow-md transition-colors">
+        <span class="text-[17px] sm:text-[19px] font-extrabold leading-tight">¡Pide tu cotización ahora!</span>
+        <span class="text-[13px] sm:text-[14px] font-medium text-ice/90 mt-1">Presiona acá y <strong class="font-extrabold text-white underline">CONTÁCTANOS.</strong></span>
+      </a>
+    </div></div></section>    <aside class="bg-band py-6 border-y border-navy/5" aria-label="Certificado de Operador Aéreo AOC 1659">
+      <div class="max-w-[1320px] mx-auto px-4 lg:px-8 flex items-start gap-3.5" data-aos>
+        <span class="shrink-0 mt-0.5 text-navy" aria-hidden="true">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="11.5"/><circle cx="12" cy="8.2" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <div class="text-[13.5px] leading-relaxed text-navy/90">
+          <p class="font-bold text-navy mb-0.5">Certificado de Operador Aéreo (AOC) N° 1659</p>
+          <p>Resolución y EE.OO de la empresa, la cual es autorizada como operador de RPA, conforme a la DAN 119 Capítulo "D", "Requisitos de Certificación para Empresas que deseen realizar Servicios de Trabajos Aéreos en Territorio Nacional con Aeronaves Pilotadas a Distancia (RPA)".</p>
+        </div>
+      </div>
+    </aside>
+    <section id="servicios" class="bg-white py-12 lg:py-16">
+      <div class="max-w-[1320px] mx-auto px-4 lg:px-8">
+        <div class="section-heading-wrap" data-aos>
+          <h2 class="text-[24px] lg:text-[29px] font-extrabold uppercase text-navy">SERVICIOS CON DRONES</h2>
+          <div class="section-heading-rule" aria-hidden="true"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5" data-aos>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/inspecciones-aereas.webp" alt="Inspecciones Aéreas" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/48"></div><div class="relative z-10 px-4 flex flex-col items-center gap-3.5"><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Inspecciones Aéreas</h3><a href="inspecciones-aereas.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/seguridad-vigilancia.webp" alt="Seguridad y Vigilancia" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/52"></div><div class="relative z-10 px-4 flex flex-col items-center gap-3.5"><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Seguridad y Vigilancia</h3><a href="seguridad-y-vigilancia.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/fotogrametria-aerea.webp" alt="Fotogrametría Aérea" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/50"></div><div class="relative z-10 px-4 flex flex-col items-center gap-3.5"><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Fotogrametría Aérea</h3><a href="fotogrametria-aerea.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/termografia-aerea.webp" alt="Termografía Aérea" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/44"></div><div class="relative z-10 px-4 flex flex-col items-center gap-3.5"><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Termografía Aérea</h3><a href="termografia-aerea.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/busqueda-rescate.webp" alt="Búsqueda y Rescate" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/48"></div><div class="relative z-10 px-4 flex flex-col items-center gap-3.5"><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Búsqueda y Rescate</h3><a href="busqueda-y-rescate.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/cableado-dron.webp" alt="Cableado con dron" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/48"></div><div class="relative z-10 px-4 flex flex-col items-center gap-2.5"><span class="text-[11px] font-semibold text-white/95 drop-shadow -mb-1.5">Tendido hilo guía con drones</span><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Cableado con dron</h3><a href="cableado-con-dron.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/servicio-tecnico.webp" alt="Servicio técnico" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/48"></div><div class="relative z-10 px-4 flex flex-col items-center gap-3.5"><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Servicio técnico</h3><a href="contacto.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+          <article class="service-banner-card relative aspect-[16/10] rounded-ref overflow-hidden bg-navy flex items-center justify-center text-center shadow-sm"><img src="assets/images/services/academia-drones.webp" alt="Academia de Drones" width="800" height="500" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-[#001D33]/50"></div><div class="relative z-10 px-4 flex flex-col items-center gap-3.5"><h3 class="text-[20px] xl:text-[22px] font-extrabold text-white leading-tight drop-shadow">Academia de Drones</h3><a href="cursos.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[6px] bg-white hover:bg-navyBtn text-navy hover:text-white text-[13.5px] font-bold shadow transition-colors">Leer más →</a></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="clientes" class="bg-band py-10 lg:py-12 border-y border-navy/5">
+      <div class="max-w-[1320px] mx-auto px-4 lg:px-8">
+        <div class="section-heading-wrap" data-aos>
+          <h2 class="text-[24px] lg:text-[29px] font-extrabold uppercase text-navy">CLIENTES DESTACADOS</h2>
+          <div class="section-heading-rule" aria-hidden="true"></div>
+        </div>
+        <div class="em-carousel" data-carousel="clients" data-autoplay="3200" data-aos>
+          <div class="em-carousel-viewport">
+            <div class="em-carousel-track items-center">
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">MINERÍA NORTE</span><span class="text-[10px] font-medium text-ocean mt-0.5">Topografía &amp; LiDAR</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">ENERGÍA SOLAR CL</span><span class="text-[10px] font-medium text-ocean mt-0.5">Termografía Aérea</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">CONSTRUCTORA ANDES</span><span class="text-[10px] font-medium text-ocean mt-0.5">Control de Obras</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">RED ELÉCTRICA SUR</span><span class="text-[10px] font-medium text-ocean mt-0.5">Tendido Hilo Guía</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">AGROVALLE CHILE</span><span class="text-[10px] font-medium text-ocean mt-0.5">Multiespectral NDVI</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">SEGURIDAD URBANA</span><span class="text-[10px] font-medium text-ocean mt-0.5">Vigilancia Aérea</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">INGENIERÍA CIVIL</span><span class="text-[10px] font-medium text-ocean mt-0.5">Inspección Crítica</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">ECOTERRITORIO</span><span class="text-[10px] font-medium text-ocean mt-0.5">Medio Ambiente</span></div></div>
+              <div class="em-carousel-slide em-slide-clients"><div class="h-[82px] bg-white rounded-ref border border-navy/10 px-3 flex flex-col items-center justify-center text-center shadow-sm"><span class="text-[12px] font-extrabold text-navy">PUERTOS PACÍFICO</span><span class="text-[10px] font-medium text-ocean mt-0.5">Monitoreo Logístico</span></div></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-5">
+            <button type="button" class="em-prev inline-flex items-center justify-center w-9 h-9 text-navy/70 hover:text-navy" aria-label="Clientes anteriores"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 15l-5-5 5-5"/></svg></button>
+            <div class="em-dots flex items-center justify-center gap-1" role="tablist" aria-label="Paginación de clientes"></div>
+            <button type="button" class="em-next inline-flex items-center justify-center w-9 h-9 text-navy/70 hover:text-navy" aria-label="Siguientes clientes"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 5l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== INSTAGRAM @DRONESEM.SPA (PRESENTE EN TODAS LAS PÁGINAS) ==================== -->
+    <section id="instagram" class="bg-band py-10 lg:py-12 border-t border-navy/10">
+      <div class="max-w-[1320px] mx-auto px-4 lg:px-8">
+        <div class="section-heading-wrap" data-aos>
+          <a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-navy/75 hover:text-ocean mb-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>INSTAGRAM</span>
+          </a>
+          <h2 class="text-[24px] lg:text-[28px] font-extrabold italic uppercase text-navy">
+            <a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="hover:text-ocean transition-colors">@DRONESEM.SPA</a>
+          </h2>
+          <div class="section-heading-rule" aria-hidden="true"></div>
+        </div>
+        <div class="em-carousel" data-carousel="instagram" data-autoplay="4200" data-aos>
+          <div class="em-carousel-viewport">
+            <div class="em-carousel-track">
+              <a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-1.webp" alt="Publicación 1 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a><a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-2.webp" alt="Publicación 2 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a><a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-3.webp" alt="Publicación 3 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a><a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-4.webp" alt="Publicación 4 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a><a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-5.webp" alt="Publicación 5 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a><a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-6.webp" alt="Publicación 6 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a><a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-7.webp" alt="Publicación 7 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a><a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" class="em-carousel-slide em-slide-6 group relative aspect-square rounded-ref overflow-hidden bg-navy"><img src="assets/images/instagram/ig-8.webp" alt="Publicación 8 de Drones E&amp;M en Instagram" width="640" height="640" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute inset-0 bg-navy/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[12px] font-bold">Ver en @dronesem.spa</span></a>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-5">
+            <button type="button" class="em-prev inline-flex items-center justify-center w-9 h-9 text-navy/70 hover:text-navy" aria-label="Publicaciones anteriores"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 15l-5-5 5-5"/></svg></button>
+            <div class="em-dots flex items-center justify-center gap-1" role="tablist" aria-label="Paginación de Instagram"></div>
+            <button type="button" class="em-next inline-flex items-center justify-center w-9 h-9 text-navy/70 hover:text-navy" aria-label="Siguientes publicaciones"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 5l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER (#003654) ==================== -->
+  <footer class="bg-navy text-white pt-12 pb-16 sm:pb-10">
+    <div class="max-w-[1320px] mx-auto px-4 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pb-10 border-b border-white/15 text-center">
+        <div>
+          <h3 class="text-[14px] font-bold uppercase tracking-wider mb-5">INFORMACIÓN</h3>
+          <ul class="space-y-2.5 text-[12.5px] font-medium uppercase tracking-wide text-ice/90">
+            <li><a href="inspecciones-aereas.html" class="hover:text-white transition-colors">Inspecciones Aéreas</a></li>
+            <li><a href="seguridad-y-vigilancia.html" class="hover:text-white transition-colors">Seguridad con Drones</a></li>
+            <li><a href="fotogrametria-aerea.html" class="hover:text-white transition-colors">Fotogrametría Aérea</a></li>
+            <li><a href="termografia-aerea.html" class="hover:text-white transition-colors">Termografía Aérea</a></li>
+            <li><a href="cableado-con-dron.html" class="hover:text-white transition-colors">Tendido de Hilo Guía con Drones</a></li>
+            <li><a href="cursos.html" class="hover:text-white transition-colors">Academia de Drones</a></li>
+            <li><a href="contacto.html" class="hover:text-white transition-colors">Trabaja con Nosotros / Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[14px] font-bold uppercase tracking-wider mb-5">CONTÁCTANOS</h3>
+          <ul class="space-y-3.5 text-[13px] text-ice/90">
+            <li class="flex flex-col items-center gap-1"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:contacto@dronesem.cl" class="hover:text-white transition-colors">contacto@dronesem.cl</a></li>
+            <li class="flex flex-col items-center gap-1"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+56947595443" class="hover:text-white transition-colors">+56 9 4759 5443 (9 4759 5443)</a></li>
+            <li class="flex flex-col items-center gap-1"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42z"/></svg><a href="https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+56 9 4759 5443</a></li>
+            <li class="flex flex-col items-center gap-1"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Servicios Aéreos y Cobertura Nacional<br>Chile</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="py-9 border-b border-white/15 flex flex-col items-center text-center">
+        <a href="index.html" aria-label="Drones E&amp;M — Inicio" class="mb-4">
+          <picture>
+            <source srcset="assets/images/logo-dronesem-white.webp" type="image/webp">
+            <img src="assets/images/logo-dronesem-white.png" alt="Drones E&amp;M — Tu seguridad, nuestra visión aérea" width="230" height="58" loading="lazy" class="h-[56px] w-auto object-contain">
+          </picture>
+        </a>
+        <p class="max-w-[780px] text-[12.5px] leading-relaxed text-ice/90">
+          Servicios con drones y academia de drones en Chile.<br>
+          Profesionales expertos en fotogrametría (RGB, Termografía, multiespectral y LiDAR), inspecciones, seguridad, agricultura de precisión, curso de drones RPA y AOC.
+        </p>
+        <div class="mt-5 flex items-center justify-center gap-3 text-[13px] text-ice">
+          <span>Síguenos</span>
+          <a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dronesem.spa" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-white/10 transition-colors"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="contacto.html" aria-label="Facebook" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-white/10 transition-colors"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5"/><path d="M13 21.5V12.5h2.7l.4-3H13V7.8c0-.9.3-1.5 1.6-1.5H16V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v1.8H7v3h2.4v9"/></svg></a>
+          <a href="contacto.html" aria-label="YouTube" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-white/10 transition-colors"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col items-center text-center gap-4">
+        <div class="flex flex-wrap items-center justify-center gap-2.5" aria-label="Medios de pago">
+          <span class="inline-flex items-center justify-center h-[36px] px-3.5 rounded-[5px] bg-white text-[#D10A5B] text-[12px] font-extrabold tracking-tight shadow-sm">webpay<span class="text-navy font-semibold text-[9px] ml-1">plus</span></span>
+          <span class="inline-flex items-center justify-center h-[36px] px-3.5 rounded-[5px] bg-white text-[#009EE3] text-[11.5px] font-extrabold tracking-tight shadow-sm">mercado pago</span>
+          <span class="inline-flex items-center justify-center h-[36px] px-4 rounded-[5px] bg-white text-[#6FA014] text-[14px] font-extrabold italic tracking-tight shadow-sm">flow</span>
+        </div>
+
+        <p class="text-[12px] text-ice/85 leading-relaxed">
+          © 2026 DRONESEM | Servicios aéreo de drones.<br>
+          Todos los derechos reservados
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 text-[12px] text-ice/80 pt-1">
+          <span>Web desarrollada por</span>
+          <a href="https://webfix.cl" target="_blank" rel="noopener noreferrer" aria-label="Webfix — Desarrollo web" title="Visitar webfix.cl" class="inline-flex items-center px-2 py-1 rounded-[5px] bg-white/10 hover:bg-white/20 transition-colors">
+            <img src="assets/images/webfix-logo-dark.svg" alt="Webfix" width="76" height="23" loading="eager" class="h-[20px] w-auto">
+          </a>
+          <span class="text-white/40 hidden sm:inline">·</span>
+          <span>
+            <a href="https://carlossalvo.cl" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline underline-offset-4 decoration-white/45 hover:decoration-white">Carlos Salvo</a>
+            <span class="mx-1 text-ice/75">y</span>
+            <span class="font-semibold text-white">Mauro Zapata</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra Social Fija Borde Derecho -->
+  <aside class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col bg-white/95 border border-r-0 border-navy/15 rounded-l-ref shadow-md divide-y divide-navy/10" aria-label="Redes sociales">
+    <a href="https://www.instagram.com/dronesem.spa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @dronesem.spa" class="w-9 h-10 flex items-center justify-center text-navy hover:bg-navy hover:text-white transition-colors rounded-tl-ref"><svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="contacto.html" aria-label="Facebook" class="w-9 h-10 flex items-center justify-center text-navy hover:bg-navy hover:text-white transition-colors"><svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5"/><path d="M13 21.5V12.5h2.7l.4-3H13V7.8c0-.9.3-1.5 1.6-1.5H16V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v1.8H7v3h2.4v9"/></svg></a>
+    <a href="contacto.html" aria-label="YouTube" class="w-9 h-10 flex items-center justify-center text-navy hover:bg-navy hover:text-white transition-colors rounded-bl-ref"><svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"/></svg></a>
+  </aside>
+
+  <!-- Botón Flotante WhatsApp -->
+  <div class="fixed right-4 bottom-4 sm:right-5 sm:bottom-5 z-50 flex items-center gap-3">
+    <div id="wa-speech-bubble" class="relative bg-white text-navy text-[12.5px] font-medium px-4 py-2.5 pr-7 rounded-[8px] shadow-[0_6px_24px_rgba(0,30,54,0.18)] border border-navy/10 max-w-[215px] leading-snug">
+      <button type="button" id="wa-bubble-close" class="absolute top-1.5 right-1.5 w-5 h-5 inline-flex items-center justify-center text-navy/55 hover:text-navy text-xs font-bold" aria-label="Cerrar mensaje de WhatsApp">×</button>
+      <a href="https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="hover:text-ocean transition-colors">Envíanos un mensaje de WhatsApp</a>
+    </div>
+    <a href="https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a Drones E&amp;M (+56 9 4759 5443)" class="relative w-[56px] h-[56px] rounded-full bg-[#25D366] hover:bg-[#1EBE5B] text-white flex items-center justify-center shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-transform hover:scale-105 shrink-0">
+      <span class="wa-pulse-ring" aria-hidden="true"></span>
+      <svg class="w-7 h-7 relative z-10" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.88 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+    </a>
+  </div>
+
+  <!-- Modales globales -->
+  <dialog id="detail-modal" class="em-modal" aria-labelledby="modal-title">
+    <div class="em-modal-box relative bg-white rounded-[8px] overflow-hidden shadow-2xl border border-navy/15">
+      <button type="button" id="modal-close" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-navy/80 hover:bg-navy text-white flex items-center justify-center" aria-label="Cerrar">×</button>
+      <div class="relative h-52 bg-navy">
+        <img id="modal-image" src="assets/images/hero-drone.webp" alt="" width="800" height="500" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/35 to-transparent"></div>
+        <div class="absolute inset-x-6 bottom-4 text-white">
+          <span id="modal-kicker" class="block text-[11px] font-bold uppercase tracking-wider text-ice/90 mb-1">Drones E&amp;M</span>
+          <h3 id="modal-title" class="text-[21px] font-extrabold leading-tight">Detalle</h3>
+        </div>
+      </div>
+      <div class="p-6 max-h-[60vh] overflow-y-auto space-y-4">
+        <p id="modal-summary" class="text-[14px] text-navy/85 leading-relaxed"></p>
+        <ul id="modal-list" class="space-y-1.5 text-[13.5px] text-navy/90"></ul>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a id="modal-wa-cta" href="https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-navyBtn hover:bg-navyHover text-white text-[13.5px] font-semibold">Consultar por WhatsApp →</a>
+          <a href="contacto.html" class="px-5 py-2.5 rounded-[6px] border border-navy/30 hover:bg-band/60 text-navy text-[13.5px] font-semibold">Ir a Contacto</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="search-modal" class="em-modal" aria-label="Buscar en Drones E&amp;M">
+    <div class="em-modal-box bg-white rounded-[8px] p-6 shadow-2xl border border-navy/15">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[16px] font-extrabold uppercase text-navy">Buscar en Drones E&amp;M</h3>
+        <button type="button" id="close-search-btn" class="w-8 h-8 rounded-full hover:bg-band/60 flex items-center justify-center text-navy text-lg" aria-label="Cerrar buscador">×</button>
+      </div>
+      <input type="search" id="search-input" placeholder="Buscar servicios, edificios, minería, cursos, tienda..." class="w-full h-[46px] px-4 rounded-ref border border-navy/25 text-[14px] focus:outline-none focus:border-ocean focus:ring-2 focus:ring-ocean/20">
+      <ul id="search-results" class="mt-4 divide-y divide-navy/10 max-h-64 overflow-y-auto text-[13.5px]"></ul>
+    </div>
+  </dialog>
+
+  <div id="cart-drawer" class="fixed inset-0 z-[80] hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-navy/50 backdrop-blur-[2px]"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-[380px] bg-white shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-5 h-[68px] border-b border-navy/10">
+        <h3 class="text-[15px] font-extrabold uppercase text-navy">Bolsa de Cotización</h3>
+        <button type="button" id="close-cart-btn" class="w-9 h-9 rounded-full hover:bg-band/60 flex items-center justify-center text-navy text-lg" aria-label="Cerrar bolsa">×</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3 text-[13.5px]"></div>
+      <div class="p-5 border-t border-navy/10 bg-band/35 space-y-3">
+        <div class="flex items-center justify-between text-[14.5px] font-bold text-navy"><span>Total estimado</span><span id="cart-total">$0 CLP</span></div>
+        <button type="button" id="cart-send-wa" class="w-full py-3 rounded-[6px] bg-navyBtn hover:bg-navyHover text-white text-[13.5px] font-semibold transition-colors">Enviar cotización por WhatsApp →</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

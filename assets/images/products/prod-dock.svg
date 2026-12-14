@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <rect width="360" height="360" fill="#FFFFFF"/>
+  <ellipse cx="180" cy="278" rx="100" ry="14" fill="#003654" fill-opacity="0.09"/>
+  <!-- Autonomous Drone Dock Station -->
+  <g stroke="#003654" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="94" y="114" width="172" height="140" rx="12" fill="#F1F5F9" stroke-width="3"/>
+    <path d="M94 152 L266 152" stroke-width="2.5"/>
+    <path d="M108 114 L132 98 L228 98 L252 114" fill="#E2E8F0" stroke-width="2.5"/>
+    <!-- Weather station mast -->
+    <line x1="238" y1="104" x2="238" y2="70" stroke-width="3"/>
+    <circle cx="238" cy="66" r="5" fill="#007EA7"/>
+    <!-- Vent louvers & telemetry panel -->
+    <rect x="118" y="174" width="76" height="54" rx="6" fill="#003654"/>
+    <circle cx="136" cy="194" r="5" fill="#38BDF8"/>
+    <line x1="148" y1="194" x2="180" y2="194" stroke="#FFFFFF" stroke-width="2.5"/>
+    <line x1="132" y1="210" x2="178" y2="210" stroke="#93C5FD" stroke-width="2.5"/>
+    <g stroke="#64748B" stroke-width="2.5">
+      <line x1="210" y1="180" x2="246" y2="180"/>
+      <line x1="210" y1="192" x2="246" y2="192"/>
+      <line x1="210" y1="204" x2="246" y2="204"/>
+      <line x1="210" y1="216" x2="246" y2="216"/>
+    </g>
+    <!-- Base feet -->
+    <rect x="108" y="254" width="24" height="12" rx="3" fill="#003654"/>
+    <rect x="228" y="254" width="24" height="12" rx="3" fill="#003654"/>
+  </g>
+</svg>

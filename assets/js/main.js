@@ -1,7 +1,12 @@
 /**
- * DRONESEM (Drones E&M SpA) — Main Interactive Controller
- * Lightweight, zero-dependency ES module for navigation, auto-sliding carousels,
- * accessible service detail modals, and direct WhatsApp/email quote workflows.
+ * DRONES E&M (dronesem.cl) — Multi-Page Vanilla JS Controller
+ * - Menú móvil y acordeones accesibles
+ * - Carruseles responsivos (Academy, Tienda, Clientes Destacados, Blog, Instagram)
+ * - Filtros y ordenamiento en vivo (Catálogo Cursos y Tienda)
+ * - Bolsa de cotización persistente entre páginas (localStorage) con envío a WhatsApp
+ * - Buscador global multipágina
+ * - Formulario de contacto validado (WhatsApp + correo / listo para Formspree)
+ * - Modales de artículos / opciones y burbuja WhatsApp cerrable
  */
 
 (() => {
@@ -9,189 +14,129 @@
 
   const WHATSAPP_NUMBER = '56947595443';
   const CONTACT_EMAIL = 'contacto@dronesem.cl';
+  const CART_KEY = 'dronesem_quote_cart_v1';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ==================== 1. HEADER SCROLL & MOBILE DRAWER ==================== */
-  const header = document.getElementById('site-header');
-  const menuToggle = document.getElementById('mobile-menu-toggle');
-  const mobileNav = document.getElementById('mobile-nav');
-  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const formatCLP = (num) => '$' + Number(num || 0).toLocaleString('es-CL') + ' CLP';
 
-  function updateHeaderState() {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 28);
-  }
-
-  window.addEventListener('scroll', updateHeaderState, { passive: true });
-  updateHeaderState();
+  /* ==================== 1. MENÚ LATERAL OFFCANVAS Y ACORDEONES ==================== */
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+  const openMenuBtn = document.getElementById('mobile-menu-open');
+  const closeMenuBtn = document.getElementById('mobile-menu-close');
 
   function setMobileMenu(open) {
-    if (!menuToggle || !mobileNav) return;
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
-    mobileNav.hidden = !open;
+    if (!mobileMenu) return;
+    mobileMenu.classList.toggle('hidden', !open);
+    mobileMenu.classList.toggle('block', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (openMenuBtn) openMenuBtn.setAttribute('aria-expanded', String(open));
   }
 
-  if (menuToggle && mobileNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-      setMobileMenu(!isOpen);
-    });
-
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMobileMenu(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-        setMobileMenu(false);
-        menuToggle.focus();
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && !mobileNav.hidden) {
-        setMobileMenu(false);
-      }
-    }, { passive: true });
-  }
-
-  // Accurate Scroll-Position Active Navigation Spy
-  const spySections = ['sobre-nosotros', 'servicios', 'contacto']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  function updateActiveNav() {
-    if (!spySections.length) return;
-    const triggerY = 180;
-    let currentId = '';
-
-    for (const sec of spySections) {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= triggerY) {
-        currentId = sec.id;
-      }
+  if (openMenuBtn) openMenuBtn.addEventListener('click', () => setMobileMenu(true));
+  if (closeMenuBtn) closeMenuBtn.addEventListener('click', () => setMobileMenu(false));
+  if (mobileMenuBackdrop) mobileMenuBackdrop.addEventListener('click', () => setMobileMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      setMobileMenu(false);
     }
+  });
+  document.querySelectorAll('.mobile-close-link').forEach((el) => {
+    el.addEventListener('click', () => setMobileMenu(false));
+  });
 
-    // Near very bottom of page, keep Contacto highlighted if visible
-    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
-    if (nearBottom) {
-      currentId = 'contacto';
-    }
-
-    navLinks.forEach((link) => {
-      link.classList.toggle('is-active', Boolean(currentId) && link.getAttribute('href') === `#${currentId}`);
+  document.querySelectorAll('.mobile-acc-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('svg');
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      if (icon) icon.style.transform = isHidden ? '' : 'rotate(180deg)';
     });
-  }
+  });
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  /* ==================== 2. AUTO-SLIDING CAROUSELS ==================== */
-  class ResponsiveCarousel {
+  /* ==================== 2. CARRUSELES RESPONSIVOS ==================== */
+  class EmCarousel {
     constructor(root) {
       this.root = root;
-      this.viewport = root.querySelector('.carousel-viewport');
-      this.track = root.querySelector('.carousel-track');
-      this.slides = Array.from(root.querySelectorAll('.carousel-slide'));
-      this.prevBtn = root.querySelector('.carousel-arrow.prev');
-      this.nextBtn = root.querySelector('.carousel-arrow.next');
-      this.dotsContainer = root.querySelector('.carousel-dots');
-      this.autoplayMs = Number(root.dataset.autoplay) || 4000;
+      this.viewport = root.querySelector('.em-carousel-viewport');
+      this.track = root.querySelector('.em-carousel-track');
+      this.slides = Array.from(root.querySelectorAll('.em-carousel-slide'));
+      this.prevBtn = root.querySelector('.em-prev');
+      this.nextBtn = root.querySelector('.em-next');
+      this.dotsWrap = root.querySelector('.em-dots');
+      this.autoplayMs = Number(root.dataset.autoplay) || 0;
 
-      this.currentIndex = 0;
+      this.index = 0;
       this.maxIndex = 0;
       this.stepPx = 0;
       this.timer = null;
-      this.isPaused = false;
+      this.paused = false;
       this.touchStartX = 0;
       this.touchDeltaX = 0;
 
       if (!this.viewport || !this.track || !this.slides.length) return;
-      this.bindEvents();
+      this.bind();
       this.measure();
       this.startAutoplay();
     }
 
     measure() {
-      const firstSlide = this.slides[0];
-      const slideWidth = firstSlide.getBoundingClientRect().width;
-      const trackStyle = window.getComputedStyle(this.track);
-      const gap = parseFloat(trackStyle.columnGap || trackStyle.gap) || 0;
-      const viewportWidth = this.viewport.getBoundingClientRect().width;
-
-      this.stepPx = slideWidth + gap;
-      const visibleCount = Math.max(1, Math.round((viewportWidth + gap) / this.stepPx));
-      this.maxIndex = Math.max(0, this.slides.length - visibleCount);
-      if (this.currentIndex > this.maxIndex) {
-        this.currentIndex = this.maxIndex;
-      }
-
+      const slideW = this.slides[0].getBoundingClientRect().width;
+      const gap = parseFloat(window.getComputedStyle(this.track).columnGap || window.getComputedStyle(this.track).gap) || 0;
+      const viewW = this.viewport.getBoundingClientRect().width;
+      this.stepPx = slideW + gap;
+      const visible = Math.max(1, Math.round((viewW + gap) / Math.max(1, this.stepPx)));
+      this.maxIndex = Math.max(0, this.slides.length - visible);
+      if (this.index > this.maxIndex) this.index = this.maxIndex;
       this.renderDots();
-      this.goTo(this.currentIndex, false);
+      this.goTo(this.index, false);
     }
 
     renderDots() {
-      if (!this.dotsContainer) return;
-      const count = this.maxIndex + 1;
-      this.dotsContainer.innerHTML = '';
-
-      for (let i = 0; i < count; i++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'carousel-dot';
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-label', `Ir a la vista ${i + 1} de ${count}`);
-        btn.setAttribute('aria-selected', String(i === this.currentIndex));
-        btn.addEventListener('click', () => {
+      if (!this.dotsWrap) return;
+      const total = this.maxIndex + 1;
+      this.dotsWrap.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'em-carousel-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Vista ${i + 1} de ${total}`);
+        dot.setAttribute('aria-selected', String(i === this.index));
+        dot.addEventListener('click', () => {
           this.goTo(i);
           this.resetAutoplay();
         });
-        this.dotsContainer.appendChild(btn);
+        this.dotsWrap.appendChild(dot);
       }
     }
 
-    goTo(index, animate = true) {
-      const clamped = this.maxIndex === 0 ? 0 : ((index % (this.maxIndex + 1)) + (this.maxIndex + 1)) % (this.maxIndex + 1);
-      this.currentIndex = clamped;
-
+    goTo(target, animate = true) {
+      const count = this.maxIndex + 1;
+      this.index = count <= 1 ? 0 : ((target % count) + count) % count;
+      if (!animate) this.track.style.transition = 'none';
+      this.track.style.transform = `translate3d(-${Math.round(this.index * this.stepPx)}px, 0, 0)`;
       if (!animate) {
-        this.track.style.transition = 'none';
-      } else {
-        this.track.style.transition = '';
-      }
-
-      const offset = Math.round(this.currentIndex * this.stepPx);
-      this.track.style.transform = `translate3d(-${offset}px, 0, 0)`;
-
-      if (!animate) {
-        // Force style flush so subsequent transitions animate cleanly
         void this.track.offsetHeight;
         this.track.style.transition = '';
       }
-
-      if (this.dotsContainer) {
-        Array.from(this.dotsContainer.children).forEach((dot, idx) => {
-          dot.setAttribute('aria-selected', String(idx === this.currentIndex));
+      if (this.dotsWrap) {
+        Array.from(this.dotsWrap.children).forEach((d, idx) => {
+          d.setAttribute('aria-selected', String(idx === this.index));
         });
       }
     }
 
-    next() {
-      this.goTo(this.currentIndex + 1);
-    }
-
-    prev() {
-      this.goTo(this.currentIndex - 1);
-    }
+    next() { this.goTo(this.index + 1); }
+    prev() { this.goTo(this.index - 1); }
 
     startAutoplay() {
       if (prefersReducedMotion || this.autoplayMs <= 0 || this.maxIndex === 0) return;
       this.stopAutoplay();
       this.timer = window.setInterval(() => {
-        if (!this.isPaused && !document.hidden) {
-          this.next();
-        }
+        if (!this.paused && !document.hidden) this.next();
       }, this.autoplayMs);
     }
 
@@ -207,396 +152,476 @@
       this.startAutoplay();
     }
 
-    bindEvents() {
-      if (this.prevBtn) {
-        this.prevBtn.addEventListener('click', () => {
-          this.prev();
-          this.resetAutoplay();
-        });
-      }
-      if (this.nextBtn) {
-        this.nextBtn.addEventListener('click', () => {
-          this.next();
-          this.resetAutoplay();
-        });
-      }
+    bind() {
+      if (this.prevBtn) this.prevBtn.addEventListener('click', () => { this.prev(); this.resetAutoplay(); });
+      if (this.nextBtn) this.nextBtn.addEventListener('click', () => { this.next(); this.resetAutoplay(); });
 
-      this.root.addEventListener('mouseenter', () => {
-        this.isPaused = true;
-      });
-      this.root.addEventListener('mouseleave', () => {
-        this.isPaused = false;
-      });
-      this.root.addEventListener('focusin', () => {
-        this.isPaused = true;
-      });
+      this.root.addEventListener('mouseenter', () => { this.paused = true; });
+      this.root.addEventListener('mouseleave', () => { this.paused = false; });
+      this.root.addEventListener('focusin', () => { this.paused = true; });
       this.root.addEventListener('focusout', (e) => {
-        if (!this.root.contains(e.relatedTarget)) {
-          this.isPaused = false;
-        }
+        if (!this.root.contains(e.relatedTarget)) this.paused = false;
       });
 
-      // Touch Swipe Support
-      this.viewport.addEventListener(
-        'touchstart',
-        (e) => {
-          this.touchStartX = e.touches[0].clientX;
-          this.touchDeltaX = 0;
-          this.isPaused = true;
-        },
-        { passive: true }
-      );
+      this.viewport.addEventListener('touchstart', (e) => {
+        this.touchStartX = e.touches[0].clientX;
+        this.touchDeltaX = 0;
+        this.paused = true;
+      }, { passive: true });
+      this.viewport.addEventListener('touchmove', (e) => {
+        this.touchDeltaX = e.touches[0].clientX - this.touchStartX;
+      }, { passive: true });
+      this.viewport.addEventListener('touchend', () => {
+        if (Math.abs(this.touchDeltaX) > 40) {
+          if (this.touchDeltaX < 0) this.next();
+          else this.prev();
+        }
+        this.paused = false;
+        this.resetAutoplay();
+      }, { passive: true });
 
-      this.viewport.addEventListener(
-        'touchmove',
-        (e) => {
-          this.touchDeltaX = e.touches[0].clientX - this.touchStartX;
-        },
-        { passive: true }
-      );
-
-      this.viewport.addEventListener(
-        'touchend',
-        () => {
-          if (Math.abs(this.touchDeltaX) > 40) {
-            if (this.touchDeltaX < 0) this.next();
-            else this.prev();
-          }
-          this.isPaused = false;
-          this.resetAutoplay();
-        },
-        { passive: true }
-      );
-
-      let resizeTimer = null;
-      window.addEventListener(
-        'resize',
-        () => {
-          window.clearTimeout(resizeTimer);
-          resizeTimer = window.setTimeout(() => {
-            this.measure();
-            this.startAutoplay();
-          }, 120);
-        },
-        { passive: true }
-      );
+      let rTimer = null;
+      window.addEventListener('resize', () => {
+        window.clearTimeout(rTimer);
+        rTimer = window.setTimeout(() => {
+          this.measure();
+          this.startAutoplay();
+        }, 120);
+      }, { passive: true });
     }
   }
 
-  document.querySelectorAll('[data-carousel]').forEach((el) => new ResponsiveCarousel(el));
+  document.querySelectorAll('[data-carousel]').forEach((el) => new EmCarousel(el));
 
-  /* ==================== 3. SERVICE DETAIL MODAL ==================== */
-  const SERVICES_DATA = {
-    inspecciones: {
-      kicker: 'Infraestructura Crítica · AOC 1659 DGAC',
-      title: 'Inspecciones Aéreas',
-      image: 'assets/images/services/inspecciones-aereas.webp',
-      alt: 'Inspección aérea con drones de infraestructura energética y torres en Chile',
-      formOption: 'Inspecciones Aéreas',
-      summary:
-        'Evaluamos estructuras críticas y activos industriales en altura con cámaras ópticas de alto zoom y telemetría de precisión, eliminando riesgos para personal y evitando detenciones operacionales costosas.',
-      deliverables: [
-        'Inspección visual en ultra alta resolución de torres, aerogeneradores, puentes y techumbres.',
-        'Detección temprana de corrosión, fisuras estructurales, pernos sueltos o desgaste.',
-        'Reporte fotográfico georreferenciado con clasificación de hallazgos críticos.',
-        'Ejecución bajo permisos DGAC y estrictos protocolos de seguridad industrial.'
-      ],
-      industries: ['Energía', 'Minería', 'Construcción', 'Infraestructura Pública']
-    },
-    seguridad: {
-      kicker: 'Vigilancia y Monitoreo en Tiempo Real',
-      title: 'Seguridad y Vigilancia',
-      image: 'assets/images/services/seguridad-vigilancia.webp',
-      alt: 'Vigilancia aérea nocturna con drones en recintos industriales y urbanos',
-      formOption: 'Seguridad y Vigilancia',
-      summary:
-        'Rondas aéreas automatizadas, control perimetral de grandes extensiones y filmación aérea con transmisión en vivo hacia centros de control para prevención y respuesta oportuna.',
-      deliverables: [
-        'Monitoreo aéreo en tiempo real diurno y nocturno con cámaras ópticas y térmicas.',
-        'Cobertura perimetral rápida en parques industriales, faenas, condominios y municipios.',
-        'Filmación aérea profesional y seguimiento de activos estratégicos.',
-        'Integración con protocolos de seguridad privada y operadores RPA certificados.'
-      ],
-      industries: ['Seguridad Industrial', 'Municipios', 'Logística', 'Condominios']
-    },
-    fotogrametria: {
-      kicker: 'RGB · LiDAR · Análisis Multiespectral',
-      title: 'Fotogrametría Aérea',
-      image: 'assets/images/services/fotogrametria-aerea.webp',
-      alt: 'Levantamiento topográfico y fotogrametría aérea con drones en Chile',
-      formOption: 'Fotogrametría Aérea',
-      summary:
-        'Levantamientos topográficos avanzados con precisión centimétrica integrando sensores RGB, LiDAR y multiespectrales, reduciendo tiempos de captura en terreno frente a topografía tradicional.',
-      deliverables: [
-        'Ortomosaicos georreferenciados en alta resolución y apoyo RTK/PPK.',
-        'Modelos Digitales de Elevación (DEM/DSM), curvas de nivel y nubes de puntos 3D.',
-        'Cubicación de acopios, movimiento de tierras y avance periódico de obras.',
-        'Mapas multiespectrales (NDVI) para agricultura de precisión y estudios ambientales.'
-      ],
-      industries: ['Minería', 'Construcción', 'Agricultura', 'Medio Ambiente']
-    },
-    termografia: {
-      kicker: 'Diagnóstico Radiométrico Aéreo',
-      title: 'Termografía Aérea',
-      image: 'assets/images/services/termografia-aerea.webp',
-      alt: 'Inspección térmica aérea sobre paneles fotovoltaicos e instalaciones eléctricas',
-      formOption: 'Termografía Aérea',
-      summary:
-        'Inspección térmica radiométrica con drones de grado industrial para localizar puntos calientes, fallas de aislamiento y anomalías eléctricas antes de que generen fallas mayores.',
-      deliverables: [
-        'Auditoría termográfica completa de plantas fotovoltaicas e inversores.',
-        'Detección de puntos calientes en subestaciones y líneas de alta y media tensión.',
-        'Evaluación de eficiencia energética en cubiertas, ductos y envolventes industriales.',
-        'Informe radiométrico georreferenciado con severidad térmica por componente.'
-      ],
-      industries: ['Energía Solar', 'Transmisión Eléctrica', 'Industria', 'Edificación']
-    },
-    rescate: {
-      kicker: 'Apoyo Aéreo Especializado SAR',
-      title: 'Búsqueda y Rescate',
-      image: 'assets/images/services/busqueda-rescate.webp',
-      alt: 'Operación de búsqueda y rescate en zona de montaña con apoyo aéreo de drones',
-      formOption: 'Búsqueda y Rescate',
-      summary:
-        'Despliegue rápido de aeronaves RPA equipadas con cámaras térmicas y zoom óptico de largo alcance para rastreo en cordillera, zonas agrestes o emergencias con baja visibilidad.',
-      deliverables: [
-        'Barrido aéreo de grandes cuadrantes en menor tiempo y con menor exposición humana.',
-        'Detección térmica de personas en condiciones nocturnas o vegetación densa.',
-        'Transmisión de coordenadas GPS precisas en tiempo real a brigadas en tierra.',
-        'Evaluación inmediata de zonas afectadas por emergencias o deslizamientos.'
-      ],
-      industries: ['Emergencias', 'Alta Montaña', 'Municipios', 'Faenas Remotas']
-    },
-    cableado: {
-      kicker: 'Tendido Hilo Guía con Drones',
-      title: 'Cableado con dron',
-      image: 'assets/images/services/cableado-dron.webp',
-      alt: 'Tendido de hilo guía con dron en líneas de distribución y transmisión eléctrica',
-      formOption: 'Cableado con dron',
-      summary:
-        'Tendido aéreo seguro y eficiente de hilo guía en líneas de distribución y transmisión eléctrica, sorteando quebradas, ríos, carreteras o zonas boscosas sin impacto ambiental innecesario.',
-      deliverables: [
-        'Lanzamiento controlado de hilo guía entre torres y postes de difícil acceso.',
-        'Reducción drástica de tiempos de ejecución y exposición de cuadrillas en altura.',
-        'Menor intervención de vegetación y terrenos protegidos.',
-        'Planificación aeronáutica dedicada bajo normativa DGAC vigente.'
-      ],
-      industries: ['Transmisión Eléctrica', 'Distribución', 'Telecomunicaciones', 'Ingeniería']
-    },
-    tecnico: {
-      kicker: 'Soporte Técnico y Arriendo RPA',
-      title: 'Servicio técnico',
-      image: 'assets/images/services/servicio-tecnico.webp',
-      alt: 'Mantenimiento técnico especializado y calibración de drones industriales',
-      formOption: 'Servicio técnico y Arriendo',
-      summary:
-        'Diagnóstico, mantención preventiva, calibración de sensores y soporte técnico especializado para flotas profesionales, junto con arriendo de drones industriales y pilotos RPA certificados.',
-      deliverables: [
-        'Mantenimiento preventivo, diagnóstico electrónico y actualización de firmware.',
-        'Calibración de IMU, brújula, gimbals y sensores multiespectrales/térmicos.',
-        'Arriendo de drones profesionales industriales con o sin piloto RPA certificado.',
-        'Asesoría técnica en configuración y cumplimiento de registro ante la DGAC.'
-      ],
-      industries: ['Empresas Operadoras', 'Minería', 'Ingeniería', 'Contratistas']
-    },
-    academia: {
-      kicker: 'Formación Aeronáutica RPA DGAC',
-      title: 'Academia de Drones',
+  /* ==================== 3. BOLSA DE COTIZACIÓN PERSISTENTE (LOCALSTORAGE) ==================== */
+  const cartDrawer = document.getElementById('cart-drawer');
+  const cartBackdrop = document.getElementById('cart-backdrop');
+  const openCartBtn = document.getElementById('open-cart-btn');
+  const closeCartBtn = document.getElementById('close-cart-btn');
+  const cartItemsWrap = document.getElementById('cart-items');
+  const cartTotalEl = document.getElementById('cart-total');
+  const cartBadge = document.getElementById('cart-count-badge');
+  const cartSendWa = document.getElementById('cart-send-wa');
+
+  let cart = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (Array.isArray(saved)) cart = saved;
+  } catch (_) {}
+
+  function saveCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) {}
+  }
+
+  function openCart() {
+    if (!cartDrawer) return;
+    cartDrawer.classList.remove('hidden');
+    renderCart();
+  }
+
+  function closeCart() {
+    if (!cartDrawer) return;
+    cartDrawer.classList.add('hidden');
+  }
+
+  function renderCart() {
+    if (!cartItemsWrap || !cartTotalEl || !cartBadge) return;
+    const totalQty = cart.reduce((acc, it) => acc + it.qty, 0);
+    const totalPrice = cart.reduce((acc, it) => acc + it.qty * it.price, 0);
+
+    cartBadge.textContent = String(totalQty);
+    cartBadge.classList.toggle('hidden', totalQty === 0);
+    cartTotalEl.textContent = formatCLP(totalPrice);
+
+    if (!cart.length) {
+      cartItemsWrap.innerHTML = '<p class="text-navy/65 text-center py-10">Aún no has agregado cursos ni equipos a tu cotización.</p>';
+      return;
+    }
+
+    cartItemsWrap.innerHTML = cart
+      .map(
+        (it, idx) => `
+      <div class="flex items-start justify-between gap-3 p-3 rounded-ref border border-navy/10 bg-band/30">
+        <div>
+          <p class="font-bold text-navy leading-snug">${it.name}</p>
+          <p class="text-[12px] text-navy/70 mt-0.5">${it.qty} × ${formatCLP(it.price)}</p>
+        </div>
+        <button type="button" data-remove-cart="${idx}" class="text-navy/50 hover:text-red-600 font-bold text-lg px-1" aria-label="Eliminar ítem">×</button>
+      </div>`
+      )
+      .join('');
+
+    cartItemsWrap.querySelectorAll('[data-remove-cart]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cart.splice(Number(btn.dataset.removeCart), 1);
+        saveCart();
+        renderCart();
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-cart-item]').forEach((box) => {
+    const minus = box.querySelector('.qty-minus');
+    const plus = box.querySelector('.qty-plus');
+    const valEl = box.querySelector('.qty-val');
+    const addBtn = box.querySelector('.add-to-cart-btn');
+    let qty = 1;
+
+    if (minus) minus.addEventListener('click', () => { qty = Math.max(1, qty - 1); if (valEl) valEl.textContent = String(qty); });
+    if (plus) plus.addEventListener('click', () => { qty = Math.min(99, qty + 1); if (valEl) valEl.textContent = String(qty); });
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        const name = box.dataset.name;
+        const price = Number(box.dataset.price || 0);
+        const existing = cart.find((c) => c.name === name);
+        if (existing) existing.qty += qty;
+        else cart.push({ name, price, qty });
+        saveCart();
+        openCart();
+      });
+    }
+  });
+
+  if (openCartBtn) openCartBtn.addEventListener('click', openCart);
+  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
+  if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
+  renderCart();
+
+  if (cartSendWa) {
+    cartSendWa.addEventListener('click', () => {
+      if (!cart.length) {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola, quiero mas información')}`, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const lines = [
+        'Hola Drones E&M, solicito cotización por los siguientes ítems:',
+        ...cart.map((it) => `- ${it.qty}x ${it.name} (${formatCLP(it.price * it.qty)})`),
+        `Total referencial: ${formatCLP(cart.reduce((s, it) => s + it.qty * it.price, 0))}`
+      ];
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  /* ==================== 4. FILTROS DE CATÁLOGO (CURSOS / TIENDA) ==================== */
+  const filterDrawer = document.getElementById('filter-drawer');
+  const openFilterBtn = document.getElementById('open-filter-btn');
+  const closeFilterBtn = document.getElementById('close-filter-btn');
+  const filterBackdrop = document.getElementById('filter-backdrop');
+  const applyFiltersBtn = document.getElementById('apply-filters-btn');
+  const resetFiltersBtn = document.getElementById('reset-filters-btn');
+  const catalogGrid = document.getElementById('catalog-grid');
+  const catalogCount = document.getElementById('catalog-count');
+  const sortSelect = document.getElementById('filter-sort');
+
+  function setFilterDrawer(open) {
+    if (!filterDrawer) return;
+    filterDrawer.classList.toggle('hidden', !open);
+  }
+
+  if (openFilterBtn) openFilterBtn.addEventListener('click', () => setFilterDrawer(true));
+  if (closeFilterBtn) closeFilterBtn.addEventListener('click', () => setFilterDrawer(false));
+  if (filterBackdrop) filterBackdrop.addEventListener('click', () => setFilterDrawer(false));
+
+  function applyCatalogFilter() {
+    if (!catalogGrid) return;
+    const cards = Array.from(catalogGrid.querySelectorAll('[data-catalog-card]'));
+    const checkedCats = Array.from(document.querySelectorAll('.filter-cat-checkbox:checked')).map((c) => c.value);
+    const sortMode = sortSelect ? sortSelect.value : 'default';
+
+    // Sort
+    cards.sort((a, b) => {
+      const pa = Number(a.dataset.price || 0);
+      const pb = Number(b.dataset.price || 0);
+      const na = (a.dataset.title || '').toLowerCase();
+      const nb = (b.dataset.title || '').toLowerCase();
+      const ia = Number(a.dataset.order || 0);
+      const ib = Number(b.dataset.order || 0);
+      if (sortMode === 'price-asc') return pa - pb;
+      if (sortMode === 'price-desc') return pb - pa;
+      if (sortMode === 'name-asc') return na.localeCompare(nb);
+      if (sortMode === 'name-desc') return nb.localeCompare(na);
+      return ia - ib;
+    });
+
+    let visible = 0;
+    cards.forEach((card) => {
+      catalogGrid.appendChild(card);
+      const cat = card.dataset.category || '';
+      const show = !checkedCats.length || checkedCats.includes(cat);
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+
+    if (catalogCount) {
+      catalogCount.textContent = visible
+        ? `1-${visible} de ${visible} productos`
+        : '0 productos encontrados';
+    }
+  }
+
+  // Apply URL ?cat=... filter automatically if linked from navbar dropdowns!
+  if (catalogGrid) {
+    const params = new URLSearchParams(window.location.search);
+    const urlCat = params.get('cat');
+    if (urlCat) {
+      document.querySelectorAll('.filter-cat-checkbox').forEach((cb) => {
+        cb.checked = cb.value === urlCat;
+      });
+      applyCatalogFilter();
+    }
+  }
+
+  if (applyFiltersBtn) {
+    applyFiltersBtn.addEventListener('click', () => {
+      applyCatalogFilter();
+      setFilterDrawer(false);
+    });
+  }
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-cat-checkbox').forEach((cb) => { cb.checked = false; });
+      if (sortSelect) sortSelect.value = 'default';
+      applyCatalogFilter();
+      setFilterDrawer(false);
+    });
+  }
+
+  /* ==================== 5. BUSCADOR MULTIPÁGINA ==================== */
+  const searchModal = document.getElementById('search-modal');
+  const openSearchBtn = document.getElementById('open-search-btn');
+  const closeSearchBtn = document.getElementById('close-search-btn');
+  const searchInput = document.getElementById('search-input');
+  const searchResults = document.getElementById('search-results');
+
+  const SITE_PAGES = [
+    { label: 'Inicio — Drones E&M', cat: 'Principal', href: 'index.html' },
+    { label: 'Sobre Nosotros — Misión, Visión y AOC 1659', cat: 'Empresa', href: 'sobre-nosotros.html' },
+    { label: 'Grandes Clientes y Sectores', cat: 'Clientes', href: 'clientes.html' },
+    { label: 'Blog y Post | Drones E&M', cat: 'Blog', href: 'blog.html' },
+    { label: 'Todos los Servicios con Drones', cat: 'Servicios', href: 'servicios.html' },
+    { label: 'Inspecciones Aéreas', cat: 'Inspecciones', href: 'inspecciones-aereas.html' },
+    { label: 'Edificios Comerciales — Inspección Estructural', cat: 'Inspecciones', href: 'edificios-comerciales.html' },
+    { label: 'Minería y Explotación en Minas', cat: 'Inspecciones', href: 'mineria.html' },
+    { label: 'Energía y Alta Tensión', cat: 'Inspecciones', href: 'energia-alta-tension.html' },
+    { label: 'Tendido de Hilo Guía y Cableado con Drones', cat: 'Energía', href: 'cableado-con-dron.html' },
+    { label: 'Carreteras y Ferrocarriles', cat: 'Inspecciones', href: 'carreteras-ferrocarriles.html' },
+    { label: 'Infraestructura Crítica con Drones', cat: 'Inspecciones', href: 'infraestructura-critica.html' },
+    { label: 'Tendido de Hilo Guía para Fibra Óptica', cat: 'Infraestructura', href: 'tendido-fibra-optica.html' },
+    { label: 'Torres de Telecomunicaciones', cat: 'Infraestructura', href: 'torres-telecomunicaciones.html' },
+    { label: 'Parques Eólicos — Inspección de Aerogeneradores', cat: 'Inspecciones', href: 'parques-eolicos.html' },
+    { label: 'Plantas Solares — Termografía Fotovoltaica', cat: 'Inspecciones', href: 'plantas-solares.html' },
+    { label: 'Izaje de Materiales con Drones', cat: 'Carga', href: 'izaje-materiales.html' },
+    { label: 'Fotogrametría Aérea (RGB y LiDAR)', cat: 'Fotogrametría', href: 'fotogrametria-aerea.html' },
+    { label: 'Termografía Aérea', cat: 'Fotogrametría', href: 'termografia-aerea.html' },
+    { label: 'Seguridad y Vigilancia con Drones', cat: 'Seguridad', href: 'seguridad-y-vigilancia.html' },
+    { label: 'Búsqueda de Vehículos y Maquinaria Robada', cat: 'Seguridad', href: 'busqueda-vehiculos.html' },
+    { label: 'Seguridad Integral de Fronteras', cat: 'Seguridad', href: 'seguridad-fronteras.html' },
+    { label: 'Peritaje e Investigación Privada con Drones', cat: 'Seguridad', href: 'peritaje-investigacion.html' },
+    { label: 'Búsqueda y Rescate en Emergencias', cat: 'Seguridad', href: 'busqueda-y-rescate.html' },
+    { label: 'Filmaciones Aéreas', cat: 'Filmaciones', href: 'filmaciones-aereas.html' },
+    { label: 'Producción Cinematográfica con Drones', cat: 'Filmaciones', href: 'produccion-cinematografica.html' },
+    { label: 'Transmisión en Vivo con Drones', cat: 'Filmaciones', href: 'transmision-en-vivo.html' },
+    { label: 'Filmaciones Aéreas para Bodas y Matrimonios', cat: 'Filmaciones', href: 'bodas.html' },
+    { label: 'Agricultura de Precisión Multiespectral', cat: 'Agricultura', href: 'agricultura-de-precision.html' },
+    { label: 'Conteo de Plantas con IA y Drones', cat: 'Agricultura', href: 'conteo-plantas.html' },
+    { label: 'Fertilización y Fumigación con Drones', cat: 'Agricultura', href: 'fertilizacion-fumigacion.html' },
+    { label: 'Arriendo de Drones Profesionales', cat: 'Servicio', href: 'arriendo-de-drones.html' },
+    { label: 'Academia de Drones — Cursos de Drones', cat: 'Academy', href: 'cursos.html' },
+    { label: 'Catálogo de Cursos RPA DGAC', cat: 'Academy', href: 'cursos-catalogo.html' },
+    { label: 'Tienda Drones E&M — Equipos, Motores, Frames, Baterías', cat: 'Tienda', href: 'tienda.html' },
+    { label: 'Contacto — Mándanos un Mensaje', cat: 'Contacto', href: 'contacto.html' }
+  ];
+
+  function renderSearch(q = '') {
+    if (!searchResults) return;
+    const term = q.trim().toLowerCase();
+    const matches = SITE_PAGES.filter((it) => !term || it.label.toLowerCase().includes(term) || it.cat.toLowerCase().includes(term));
+    if (!matches.length) {
+      searchResults.innerHTML = '<li class="py-4 text-center text-navy/60">No se encontraron páginas para tu búsqueda.</li>';
+      return;
+    }
+    searchResults.innerHTML = matches
+      .map(
+        (m) => `
+      <li>
+        <a href="${m.href}" class="w-full py-2.5 px-2 flex items-center justify-between hover:bg-band/50 rounded-ref">
+          <span class="font-semibold text-navy">${m.label}</span>
+          <span class="text-[11px] font-bold uppercase text-ocean">${m.cat}</span>
+        </a>
+      </li>`
+      )
+      .join('');
+  }
+
+  if (openSearchBtn && searchModal) {
+    openSearchBtn.addEventListener('click', () => {
+      searchModal.showModal();
+      renderSearch('');
+      if (searchInput) { searchInput.value = ''; searchInput.focus(); }
+    });
+  }
+  if (closeSearchBtn && searchModal) closeSearchBtn.addEventListener('click', () => searchModal.close());
+  if (searchModal) searchModal.addEventListener('click', (e) => { if (e.target === searchModal) searchModal.close(); });
+  if (searchInput) searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
+
+  /* ==================== 6. MODAL DE ARTÍCULO / OPCIONES DE CURSO ==================== */
+  const MODAL_DB = {
+    'curso-pack': {
+      kicker: 'Drones E&M — Academy',
+      title: 'Obtención Credencial Operador RPA — Modalidad Semipresencial',
       image: 'assets/images/services/academia-drones.webp',
-      alt: 'Entrenamiento profesional de pilotos RPA en la Academia de Drones de Dronesem',
-      formOption: 'Academia de Drones',
-      summary:
-        'Capacitación profesional teórica y práctica orientada a empresas y futuros pilotos, entregando formación rigurosa para la obtención de certificación de operador RPA ante la DGAC.',
-      deliverables: [
-        'Preparación integral para credencial y certificación de operador RPA DGAC.',
-        'Instrucción práctica de vuelo seguro en terreno con equipos profesionales.',
-        'Capacitación corporativa a medida para equipos de ingeniería y operaciones.',
-        'Énfasis en normativa aeronáutica chilena, gestión de riesgo y seguridad operacional.'
-      ],
-      industries: ['Profesionales', 'Equipos Corporativos', 'Ingeniería', 'Instituciones']
+      summary: 'Programa teórico online + práctico presencial en terreno orientado a la obtención de la credencial de operador RPA ante la DGAC en Chile.',
+      bullets: [
+        'Módulo teórico en normativa aeronáutica DAN 151 / DAN 91, meteorología y seguridad.',
+        'Práctica presencial de mecánica, calibración y maniobras de vuelo.',
+        'Valor referencial desde $160.000 CLP (consulta próximas fechas).'
+      ]
+    },
+    'art-aoc': {
+      kicker: 'Blog Drones E&M · Normativa DGAC',
+      title: '¿Qué es la certificación AOC 1659 y por qué es crucial en Chile?',
+      image: 'assets/images/hero-drone.webp',
+      summary: 'El Certificado de Operador Aéreo (AOC) otorgado por la DGAC conforme a la DAN 119 Capítulo "D" acredita legalmente a la empresa para realizar trabajos aéreos comerciales en territorio nacional.',
+      bullets: [
+        'Cumplimiento integral de registros DGAC, seguros JAC y pilotos habilitados.',
+        'Requisito fundamental para operar en minería, energía, obras civiles e instituciones públicas.',
+        'Reduce riesgos legales y operacionales en proyectos críticos.'
+      ]
+    },
+    'art-licencia': {
+      kicker: 'Blog Drones E&M · Academia RPA',
+      title: '¿Cómo Obtener la Licencia de Drones en Chile?',
+      image: 'assets/images/services/academia-drones.webp',
+      summary: 'Guía práctica para acreditar tus conocimientos teóricos y prácticos ante la Dirección General de Aeronáutica Civil (DGAC) y volar drones legalmente en Chile.',
+      bullets: [
+        'Capacitación en normativa vigente DAN 151 y DAN 91.',
+        'Registro de aeronave RPA y contratación de seguro ante la JAC.',
+        'Solicitud de autorización de vuelo específica antes de cada misión.'
+      ]
+    },
+    'art-sanciones': {
+      kicker: 'Blog Drones E&M · Seguridad Aeronáutica',
+      title: '¿Cuáles son las sanciones por volar sin Credencial DGAC?',
+      image: 'assets/images/services/inspecciones-aereas.webp',
+      summary: 'El incumplimiento de la normativa aeronáutica chilena expone a operadores y mandantes a sanciones administrativas y penales.',
+      bullets: [
+        'Multas desde las 50 hasta las 500 UTM según la gravedad de la infracción.',
+        'Posible presidio menor al poner en riesgo personas o espacio aéreo controlado.',
+        'Trabaja siempre con operadores certificados AOC 1659 como Drones E&M.'
+      ]
     }
   };
 
-  const modal = document.getElementById('service-modal');
-  const modalCloseBtn = document.getElementById('modal-close');
+  const detailModal = document.getElementById('detail-modal');
+  const modalClose = document.getElementById('modal-close');
   const modalImage = document.getElementById('modal-image');
   const modalKicker = document.getElementById('modal-kicker');
   const modalTitle = document.getElementById('modal-title');
   const modalSummary = document.getElementById('modal-summary');
-  const modalDeliverables = document.getElementById('modal-deliverables');
-  const modalIndustries = document.getElementById('modal-industries');
+  const modalList = document.getElementById('modal-list');
   const modalWaCta = document.getElementById('modal-wa-cta');
-  const modalContactCta = document.getElementById('modal-contact-cta');
-  const serviceSelect = document.getElementById('cf-service');
 
-  let lastTriggerBtn = null;
-  let activeServiceKey = null;
-
-  function openServiceModal(key, triggerBtn) {
-    const data = SERVICES_DATA[key];
-    if (!modal || !data) return;
-
-    activeServiceKey = key;
-    lastTriggerBtn = triggerBtn || null;
-
-    modalImage.src = data.image;
-    modalImage.alt = data.alt;
-    modalKicker.textContent = data.kicker;
-    modalTitle.textContent = data.title;
-    modalSummary.textContent = data.summary;
-
-    modalDeliverables.innerHTML = '';
-    data.deliverables.forEach((item) => {
-      const li = document.createElement('li');
-      li.textContent = item;
-      modalDeliverables.appendChild(li);
-    });
-
-    modalIndustries.innerHTML = '';
-    data.industries.forEach((tag) => {
-      const span = document.createElement('span');
-      span.className = 'modal-tag';
-      span.textContent = tag;
-      modalIndustries.appendChild(span);
-    });
-
-    const waText = `Hola, quiero mas información sobre ${data.title}`;
-    modalWaCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-
-    if (typeof modal.showModal === 'function') {
-      modal.showModal();
-    } else {
-      modal.setAttribute('open', '');
-    }
+  function openModal(key) {
+    const item = MODAL_DB[key];
+    if (!detailModal || !item) return;
+    modalImage.src = item.image;
+    modalImage.alt = item.title;
+    modalKicker.textContent = item.kicker;
+    modalTitle.textContent = item.title;
+    modalSummary.textContent = item.summary;
+    modalList.innerHTML = item.bullets
+      .map((b) => `<li class="flex items-start gap-2"><span class="text-ocean font-bold">•</span><span>${b}</span></li>`)
+      .join('');
+    modalWaCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola, quiero mas información sobre ${item.title}`)}`;
+    if (typeof detailModal.showModal === 'function') detailModal.showModal();
   }
 
-  function closeServiceModal() {
-    if (!modal) return;
-    if (typeof modal.close === 'function') {
-      modal.close();
-    } else {
-      modal.removeAttribute('open');
-    }
-    if (lastTriggerBtn) {
-      lastTriggerBtn.focus();
-      lastTriggerBtn = null;
-    }
-  }
-
-  document.querySelectorAll('[data-open-service]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      openServiceModal(btn.dataset.openService, btn);
-    });
+  document.querySelectorAll('[data-open-modal]').forEach((b) => {
+    b.addEventListener('click', () => openModal(b.dataset.openModal));
   });
+  if (modalClose && detailModal) modalClose.addEventListener('click', () => detailModal.close());
+  if (detailModal) detailModal.addEventListener('click', (e) => { if (e.target === detailModal) detailModal.close(); });
 
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeServiceModal);
-  }
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeServiceModal();
-      }
-    });
-  }
-
-  if (modalContactCta) {
-    modalContactCta.addEventListener('click', () => {
-      const data = SERVICES_DATA[activeServiceKey];
-      if (serviceSelect && data && data.formOption) {
-        serviceSelect.value = data.formOption;
-      }
-      closeServiceModal();
-      const contactSection = document.getElementById('contacto');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      }
-      const nameField = document.getElementById('cf-name');
-      if (nameField) {
-        window.setTimeout(() => nameField.focus(), 350);
-      }
-    });
-  }
-
-  /* ==================== 4. CONTACT FORM (WHATSAPP + MAILTO) ==================== */
+  /* ==================== 7. FORMULARIO DE CONTACTO (CONTACTO.HTML) ==================== */
   const contactForm = document.getElementById('contact-form');
-  const sendEmailBtn = document.getElementById('send-email-btn');
-  const formFeedback = document.getElementById('form-feedback');
-
-  function getValidatedFormData() {
-    if (!contactForm) return null;
-    const name = contactForm.querySelector('#cf-name').value.trim();
-    const company = contactForm.querySelector('#cf-company').value.trim();
-    const email = contactForm.querySelector('#cf-email').value.trim();
-    const service = contactForm.querySelector('#cf-service').value;
-    const message = contactForm.querySelector('#cf-message').value.trim();
-
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    if (!name || !email || !message) {
-      showFeedback('Por favor completa nombre, correo electrónico y detalle de tu proyecto.', true);
-      return null;
-    }
-
-    if (!emailOk) {
-      showFeedback('Ingresa un correo electrónico válido para poder responderte.', true);
-      return null;
-    }
-
-    return { name, company, email, service, message };
-  }
-
-  function showFeedback(text, isError = false) {
-    if (!formFeedback) return;
-    formFeedback.textContent = text;
-    formFeedback.classList.toggle('is-error', isError);
-    formFeedback.classList.toggle('is-success', !isError);
-  }
+  const feedbackEl = document.getElementById('form-feedback');
 
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const data = getValidatedFormData();
-      if (!data) return;
+      const email = (contactForm.querySelector('#cf-email')?.value || '').trim();
+      const name = (contactForm.querySelector('#cf-name')?.value || '').trim();
+      const phone = (contactForm.querySelector('#cf-phone')?.value || '').trim();
+      const message = (contactForm.querySelector('#cf-message')?.value || '').trim();
 
-      const lines = [
-        'Hola, quiero más información sobre servicios de Dronesem.',
-        `Nombre: ${data.name}`,
-        data.company ? `Empresa: ${data.company}` : null,
-        `Correo: ${data.email}`,
-        `Servicio: ${data.service}`,
-        `Detalle: ${data.message}`
+      if (!email || !name || !message) {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Por favor completa los campos obligatorios (E-mail, Nombre y Mensaje).';
+          feedbackEl.className = 'text-[13px] font-semibold text-red-600 mt-3';
+        }
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Por favor ingresa un E-mail válido.';
+          feedbackEl.className = 'text-[13px] font-semibold text-red-600 mt-3';
+        }
+        return;
+      }
+
+      const bodyLines = [
+        'Hola Drones E&M, te escribo desde el formulario de contacto:',
+        `Nombre: ${name}`,
+        `E-mail: ${email}`,
+        phone ? `Teléfono: ${phone}` : null,
+        `Mensaje: ${message}`
       ].filter(Boolean);
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-      showFeedback('Abriendo WhatsApp con el resumen de tu solicitud...', false);
-      window.open(url, '_blank', 'noopener,noreferrer');
+      if (feedbackEl) {
+        feedbackEl.textContent = '¡Mensaje preparado! Abriendo canal directo con Drones E&M...';
+        feedbackEl.className = 'text-[13px] font-semibold text-emerald-700 mt-3';
+      }
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(bodyLines.join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
 
-  if (sendEmailBtn) {
-    sendEmailBtn.addEventListener('click', () => {
-      const data = getValidatedFormData();
-      if (!data) return;
+  /* ==================== 8. BURBUJA WHATSAPP CERRABLE & ESC ==================== */
+  const waBubble = document.getElementById('wa-speech-bubble');
+  const waBubbleClose = document.getElementById('wa-bubble-close');
+  if (waBubble && waBubbleClose) {
+    waBubbleClose.addEventListener('click', () => waBubble.classList.add('hidden'));
+  }
 
-      const subject = `Cotización ${data.service} — ${data.name}${data.company ? ` (${data.company})` : ''}`;
-      const body = [
-        `Hola equipo de Dronesem,`,
-        ``,
-        `Nombre: ${data.name}`,
-        data.company ? `Empresa: ${data.company}` : null,
-        `Correo de contacto: ${data.email}`,
-        `Servicio de interés: ${data.service}`,
-        ``,
-        `Detalle del proyecto:`,
-        data.message
-      ]
-        .filter((line) => line !== null)
-        .join('\n');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setMobileMenu(false);
+      closeCart();
+      setFilterDrawer(false);
+    }
+  });
 
-      showFeedback('Abriendo tu cliente de correo hacia contacto@dronesem.cl...', false);
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  /* ==================== 9. SCROLL REVEAL (AOS-STYLE) ==================== */
+  const aosNodes = Array.from(document.querySelectorAll('[data-aos]'));
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && aosNodes.length) {
+    document.documentElement.classList.add('has-motion');
+    const obs = new IntersectionObserver(
+      (entries, o) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-visible');
+            o.unobserve(en.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+    );
+    aosNodes.forEach((n) => {
+      if (n.getBoundingClientRect().top < window.innerHeight * 0.94) n.classList.add('is-visible');
+      else obs.observe(n);
     });
+  } else {
+    aosNodes.forEach((n) => n.classList.add('is-visible'));
   }
 })();

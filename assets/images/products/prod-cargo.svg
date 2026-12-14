@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <rect width="360" height="360" fill="#FFFFFF"/>
+  <ellipse cx="180" cy="278" rx="96" ry="14" fill="#003654" fill-opacity="0.08"/>
+  <!-- Heavy-lift coaxial cargo drone -->
+  <g stroke="#003654" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="92" y1="138" x2="268" y2="138" stroke-width="7"/>
+    <line x1="112" y1="112" x2="248" y2="164" stroke-width="5" stroke-opacity="0.7"/>
+    <line x1="248" y1="112" x2="112" y2="164" stroke-width="5" stroke-opacity="0.7"/>
+    <!-- Rotors -->
+    <ellipse cx="86" cy="126" rx="44" ry="8" fill="#003654" fill-opacity="0.16" stroke-width="2.5"/>
+    <ellipse cx="274" cy="126" rx="44" ry="8" fill="#003654" fill-opacity="0.16" stroke-width="2.5"/>
+    <ellipse cx="108" cy="104" rx="34" ry="6" fill="#007EA7" fill-opacity="0.18" stroke-width="2"/>
+    <ellipse cx="252" cy="104" rx="34" ry="6" fill="#007EA7" fill-opacity="0.18" stroke-width="2"/>
+    <!-- Landing skids -->
+    <path d="M138 168 L118 248 M222 168 L242 248" stroke-width="6"/>
+    <path d="M98 250 L158 250 M202 250 L262 250" stroke-width="7"/>
+    <!-- Central body + cargo bay -->
+    <rect x="134" y="122" width="92" height="44" rx="10" fill="#0F2942" stroke-width="2.5"/>
+    <rect x="148" y="170" width="64" height="52" rx="6" fill="#E2E8F0" stroke-width="2.5"/>
+    <line x1="158" y1="188" x2="202" y2="188" stroke="#007EA7" stroke-width="3"/>
+    <line x1="158" y1="202" x2="192" y2="202" stroke="#64748B" stroke-width="2.5"/>
+    <circle cx="180" cy="144" r="9" fill="#007EA7" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+</svg>
