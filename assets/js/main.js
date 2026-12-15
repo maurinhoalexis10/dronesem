@@ -2,15 +2,15 @@
  * DRONES E&M (dronesem.cl) — Controlador Multipágina Vanilla JS
  * - Menú lateral offcanvas y acordeones multinivel accesibles
  * - Carruseles responsivos (Clientes Destacados, Instagram @DRONESEM.SPA)
- * - Buscador global multipágina (32 páginas vigentes)
- * - Formulario de contacto validado (WhatsApp +569 23824688 y dronesmespa@gmail.com)
+ * - Buscador global multipágina (31 páginas vigentes)
+ * - Formulario de contacto validado (WhatsApp +569-23824687 y dronesmespa@gmail.com)
  * - Modal de artículos / detalles y burbuja WhatsApp cerrable
  */
 
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '56923824688';
+  const WHATSAPP_NUMBER = '56923824687';
   const CONTACT_EMAIL = 'dronesmespa@gmail.com';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -288,7 +288,7 @@
   const SITE_INDEX = [
     { label: 'Inicio — Operaciones Aéreas con Drones en Chile', href: 'index.html', cat: 'Principal' },
     { label: 'Sobre Nosotros — Drones E&M SpA (Penco, Región del Bío-Bío)', href: 'sobre-nosotros.html', cat: 'Empresa' },
-    { label: 'Nuestros Clientes — Canchas Covili y sectores atendidos', href: 'clientes.html', cat: 'Empresa' },
+    { label: 'Nuestros Clientes — Canchas Covili, Academia Patricio Jerez y Webfix', href: 'clientes.html', cat: 'Empresa' },
     { label: 'Blog y Artículos — Drones E&M', href: 'blog.html', cat: 'Empresa' },
     { label: 'Servicios con Drones — Catálogo completo', href: 'servicios.html', cat: 'Servicios' },
     { label: 'Inspecciones Aéreas con Drones', href: 'inspecciones-aereas.html', cat: 'Inspecciones' },
@@ -315,7 +315,6 @@
     { label: 'Filmación Aérea de Bodas y Eventos', href: 'bodas.html', cat: 'Filmaciones' },
     { label: 'Agricultura de Precisión y Multiespectral NDVI', href: 'agricultura-de-precision.html', cat: 'Agricultura' },
     { label: 'Conteo de Plantas y Cultivos con Drones', href: 'conteo-plantas.html', cat: 'Agricultura' },
-    { label: 'Fertilización y Fumigación con Drones', href: 'fertilizacion-fumigacion.html', cat: 'Agricultura' },
     { label: 'Arriendo de Drones y Pilotos RPA', href: 'arriendo-de-drones.html', cat: 'Servicios' },
     { label: 'Contacto, Dirección en Penco y Servicio Técnico', href: 'contacto.html', cat: 'Contacto' }
   ];
@@ -328,7 +327,7 @@
     );
     searchResults.innerHTML = '';
     if (!matches.length) {
-      searchResults.innerHTML = '<li class="py-3 text-ink/70">No encontramos resultados. Escríbenos directo por WhatsApp (+569 23824688).</li>';
+      searchResults.innerHTML = '<li class="py-3 text-ink/70">No encontramos resultados. Escríbenos directo por WhatsApp (+569-23824687).</li>';
       return;
     }
     matches.slice(0, 12).forEach((item) => {
@@ -388,7 +387,7 @@
       const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(textoWa)}`;
       const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Cotización Web — ' + servicio)}&body=${encodeURIComponent(textoWa)}`;
 
-      formFeedback.innerHTML = `¡Solicitud lista! Puedes enviarla de inmediato por <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-brandRed">WhatsApp (+569 23824688)</a> o por <a href="${mailHref}" class="underline font-bold text-ink">correo (${CONTACT_EMAIL})</a>.`;
+      formFeedback.innerHTML = `¡Solicitud lista! Puedes enviarla de inmediato por <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-brandRed">WhatsApp (+569-23824687)</a> o por <a href="${mailHref}" class="underline font-bold text-ink">correo (${CONTACT_EMAIL})</a>.`;
       formFeedback.className = 'text-[13px] font-medium text-ink bg-band/70 border border-ink/20 rounded-[5px] p-3.5';
       formFeedback.classList.remove('hidden');
 

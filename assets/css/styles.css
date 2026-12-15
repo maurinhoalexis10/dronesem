@@ -230,14 +230,14 @@ body {
   .clients-track .em-carousel-slide { flex: 0 0 calc((100% - 64px) / 5); }
 }
 
-/* Instagram Carousel: 2 mobile -> 3 tablet -> 6 desktop */
-.ig-track { gap: 14px; }
-.ig-track .em-carousel-slide { flex: 0 0 calc((100% - 14px) / 2); }
+/* Instagram Real Posts Carousel: 1 mobile -> 2 tablet -> 3 desktop (min ~340px for official IG embeds) */
+.ig-track { gap: 18px; }
+.ig-track .em-carousel-slide { flex: 0 0 100%; }
 @media (min-width: 768px) {
-  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 28px) / 3); }
+  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 18px) / 2); }
 }
 @media (min-width: 1024px) {
-  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 70px) / 6); }
+  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 36px) / 3); }
 }
 
 .em-carousel-arrow {

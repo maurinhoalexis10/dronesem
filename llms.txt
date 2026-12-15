@@ -5,14 +5,14 @@
 ## Contacto y Ubicación
 - Sitio web: https://dronesem.cl/
 - Correo: dronesmespa@gmail.com
-- WhatsApp y Teléfono: +569 23824688 (https://wa.me/56923824688?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n)
+- WhatsApp y Teléfono: +569-23824687 (https://wa.me/56923824687?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n)
 - Dirección: Chacabuco 302, Penco, Región del Bío-Bío, Chile
 - Instagram: https://www.instagram.com/dronesem.spa/
 
 ## Servicios Principales
 - [Inicio](https://dronesem.cl/): Operaciones aéreas certificadas AOC 1659 con drones en Chile.
 - [Sobre Nosotros](https://dronesem.cl/sobre-nosotros.html): Historia, propósito, estándar de seguridad operacional y cobertura de Drones E&M SpA.
-- [Nuestros Clientes](https://dronesem.cl/clientes.html): Casos y sectores atendidos, incluyendo Canchas Covili (https://www.instagram.com/canchas_covili/?hl=es).
+- [Nuestros Clientes](https://dronesem.cl/clientes.html): Clientes destacados como Canchas Covili (https://www.instagram.com/canchas_covili/?hl=es), Academia Patricio Jerez (https://www.instagram.com/academiapatriciojerez/) y Webfix (https://www.instagram.com/webfix.cl/).
 - [Servicios con Drones](https://dronesem.cl/servicios.html): Catálogo integral de soluciones aéreas.
 - [Inspecciones Aéreas](https://dronesem.cl/inspecciones-aereas.html): Edificios comerciales, minería, energía y alta tensión, carreteras, infraestructura crítica, parques eólicos y plantas solares.
 - [Fotogrametría Aérea](https://dronesem.cl/fotogrametria-aerea.html): Levantamientos topográficos de alta precisión RGB, LiDAR y modelos 3D.
@@ -20,6 +20,6 @@
 - [Seguridad y Vigilancia](https://dronesem.cl/seguridad-y-vigilancia.html): Patrullaje aéreo, búsqueda de vehículos, perímetros, peritaje y rescate.
 - [Búsqueda y Rescate](https://dronesem.cl/busqueda-y-rescate.html): Apoyo térmico y óptico en emergencias y zonas de difícil acceso.
 - [Filmaciones Aéreas](https://dronesem.cl/filmaciones-aereas.html): Producción audiovisual 4K, transmisión en vivo de eventos y deporte, y cobertura de bodas.
-- [Agricultura de Precisión](https://dronesem.cl/agricultura-de-precision.html): Monitoreo multiespectral NDVI, conteo de plantas y aplicaciones aéreas.
+- [Agricultura de Precisión](https://dronesem.cl/agricultura-de-precision.html): Monitoreo multiespectral NDVI y conteo de plantas.
 - [Arriendo de Drones](https://dronesem.cl/arriendo-de-drones.html): Equipamiento RPA industrial con pilotos habilitados DGAC.
 - [Contacto y Servicio Técnico](https://dronesem.cl/contacto.html): Cotizaciones, soporte técnico y atención en Penco, Región del Bío-Bío.
