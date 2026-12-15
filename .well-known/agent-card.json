@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "Drones E&M (Drones E&M SpA)",
-  "description": "Empresa chilena con base en Penco, Región del Bío-Bío y cobertura nacional, certificada AOC 1659 por la DGAC para operaciones aéreas profesionales con drones: inspecciones técnicas, fotogrametría RGB/LiDAR/multiespectral, termografía aérea, vigilancia y seguridad, búsqueda y rescate, filmación aérea, agricultura de precisión, arriendo y servicio técnico.",
+  "description": "Empresa chilena con base en Penco, Región del Bío-Bío y cobertura nacional especializada en operaciones aéreas profesionales con drones: inspecciones técnicas, fotogrametría RGB/LiDAR/multiespectral, termografía aérea, vigilancia y seguridad, búsqueda y rescate, filmación aérea, agricultura de precisión, arriendo y servicio técnico.",
   "url": "https://dronesem.cl/",
   "language": "es-CL",
   "areaServed": "CL",
@@ -11,12 +11,6 @@
     "addressRegion": "Región del Bío-Bío",
     "addressCountry": "CL"
   },
-  "certifications": [
-    {
-      "authority": "Dirección General de Aeronáutica Civil (DGAC Chile)",
-      "credential": "AOC 1659"
-    }
-  ],
   "contact": {
     "email": "dronesmespa@gmail.com",
     "telephone": "+569-23824687",

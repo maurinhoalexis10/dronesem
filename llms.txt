@@ -1,6 +1,6 @@
 # Drones E&M (Drones E&M SpA) — dronesem.cl
 
-> Empresa chilena con base operativa en Chacabuco 302, Penco, Región del Bío-Bío y despliegue en todo Chile. Certificada AOC 1659 por la DGAC para operaciones aéreas profesionales con drones (RPAS).
+> Empresa chilena con base operativa en Chacabuco 302, Penco, Región del Bío-Bío y despliegue en todo Chile para operaciones aéreas profesionales con drones (RPAS).
 
 ## Contacto y Ubicación
 - Sitio web: https://dronesem.cl/
@@ -10,7 +10,7 @@
 - Instagram: https://www.instagram.com/dronesem.spa/
 
 ## Servicios Principales
-- [Inicio](https://dronesem.cl/): Operaciones aéreas certificadas AOC 1659 con drones en Chile.
+- [Inicio](https://dronesem.cl/): Operaciones aéreas profesionales con drones en Chile.
 - [Sobre Nosotros](https://dronesem.cl/sobre-nosotros.html): Historia, propósito, estándar de seguridad operacional y cobertura de Drones E&M SpA.
 - [Nuestros Clientes](https://dronesem.cl/clientes.html): Clientes destacados como Canchas Covili (https://www.instagram.com/canchas_covili/?hl=es), Academia Patricio Jerez (https://www.instagram.com/academiapatriciojerez/) y Webfix (https://www.instagram.com/webfix.cl/).
 - [Servicios con Drones](https://dronesem.cl/servicios.html): Catálogo integral de soluciones aéreas.

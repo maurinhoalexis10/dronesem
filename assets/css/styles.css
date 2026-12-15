@@ -203,11 +203,6 @@ body {
   margin: 1.5rem 0;
 }
 
-/* ==================== HERO AOC SEAL ==================== */
-.aoc-hero-seal {
-  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.52);
-}
-
 /* ==================== CAROUSELS (CLIENTES & INSTAGRAM) ==================== */
 .em-carousel-viewport {
   overflow: hidden;
@@ -230,14 +225,14 @@ body {
   .clients-track .em-carousel-slide { flex: 0 0 calc((100% - 64px) / 5); }
 }
 
-/* Instagram Real Posts Carousel: 1 mobile -> 2 tablet -> 3 desktop (min ~340px for official IG embeds) */
-.ig-track { gap: 18px; }
-.ig-track .em-carousel-slide { flex: 0 0 100%; }
+/* Instagram Square Strip (5 exact posts): 2 mobile -> 3 tablet -> 5 desktop */
+.ig-track { gap: 16px; }
+.ig-track .em-carousel-slide { flex: 0 0 calc((100% - 16px) / 2); }
 @media (min-width: 768px) {
-  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 18px) / 2); }
+  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 32px) / 3); }
 }
 @media (min-width: 1024px) {
-  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 36px) / 3); }
+  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 64px) / 5); }
 }
 
 .em-carousel-arrow {

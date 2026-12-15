@@ -1,7 +1,7 @@
 {
   "name": "Drones E&M | Operaciones Aéreas con Drones en Chile",
   "short_name": "Drones E&M",
-  "description": "Operaciones aéreas profesionales con drones desde Penco, Región del Bío-Bío para todo Chile. Certificación AOC 1659 DGAC.",
+  "description": "Operaciones aéreas profesionales con drones desde Penco, Región del Bío-Bío para todo Chile.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FCE9C8",

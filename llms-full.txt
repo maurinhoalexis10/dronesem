@@ -1,7 +1,7 @@
 # Drones E&M SpA (dronesem.cl) — Documentación Completa
 
 ## Resumen Institucional
-Drones E&M SpA es una compañía chilena especializada en operaciones aéreas profesionales con aeronaves pilotadas a distancia (RPAS). Con casa matriz en **Chacabuco 302, Penco, Región del Bío-Bío** y cobertura en todo el territorio nacional, operamos bajo **Certificado de Operador Aéreo (AOC) N° 1659** otorgado por la Dirección General de Aeronáutica Civil (DGAC) y seguros vigentes ante la Junta Aeronáutica Civil (JAC).
+Drones E&M SpA es una compañía chilena especializada en operaciones aéreas profesionales con aeronaves pilotadas a distancia (RPAS). Con casa matriz en **Chacabuco 302, Penco, Región del Bío-Bío** y cobertura en todo el territorio nacional, operamos con pilotos habilitados ante la Dirección General de Aeronáutica Civil (DGAC) y seguros vigentes ante la Junta Aeronáutica Civil (JAC).
 
 ## Datos Oficiales de Contacto
 - **Razón social:** Drones E&M SpA

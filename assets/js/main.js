@@ -192,12 +192,12 @@
       image: 'assets/images/services/inspecciones-aereas.webp',
       summary: 'En Chile toda operación aérea comercial con drones debe operar bajo registro oficial ante la DGAC, pilotos habilitados, seguro JAC vigente y autorización específica según la zona de sobrevuelo.',
       bullets: [
-        'Certificación AOC 1659 conforme a DAN 119 Capítulo "D".',
+        'Operación profesional conforme a la regulación aeronáutica vigente en Chile.',
         'Póliza de responsabilidad civil frente a terceros aprobada por la JAC.',
         'Evaluación de espacio aéreo y gestión de permisos antes de cada misión.',
         'Operación segura en zonas urbanas, industriales, costeras y remotas.'
       ],
-      waMsg: 'Hola Drones E&M, quiero consultar sobre operaciones certificadas AOC 1659.'
+      waMsg: 'Hola Drones E&M, quiero consultar sobre operaciones aéreas profesionales con drones.'
     },
     'blog-fotogrametria-topografia': {
       kicker: 'Ingeniería y Topografía',
