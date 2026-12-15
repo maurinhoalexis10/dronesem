@@ -1,10 +1,16 @@
 {
   "schema_version": "1.0",
-  "name": "Dronesem (Drones E&M SpA)",
-  "description": "Empresa chilena certificada AOC 1659 por la DGAC especializada en servicios aéreos profesionales e industriales con drones: fotogrametría RGB/LiDAR/multiespectral, inspecciones aéreas, termografía, vigilancia, búsqueda y rescate, tendido de hilo guía, servicio técnico y academia de drones.",
+  "name": "Drones E&M (Drones E&M SpA)",
+  "description": "Empresa chilena con base en Penco, Región del Bío-Bío y cobertura nacional, certificada AOC 1659 por la DGAC para operaciones aéreas profesionales con drones: inspecciones técnicas, fotogrametría RGB/LiDAR/multiespectral, termografía aérea, vigilancia y seguridad, búsqueda y rescate, filmación aérea, agricultura de precisión, arriendo y servicio técnico.",
   "url": "https://dronesem.cl/",
   "language": "es-CL",
   "areaServed": "CL",
+  "address": {
+    "streetAddress": "Chacabuco 302",
+    "addressLocality": "Penco",
+    "addressRegion": "Región del Bío-Bío",
+    "addressCountry": "CL"
+  },
   "certifications": [
     {
       "authority": "Dirección General de Aeronáutica Civil (DGAC Chile)",
@@ -12,9 +18,9 @@
     }
   ],
   "contact": {
-    "email": "contacto@dronesem.cl",
-    "telephone": "+56 9 4759 5443",
-    "whatsapp": "https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n",
+    "email": "dronesmespa@gmail.com",
+    "telephone": "+569 23824688",
+    "whatsapp": "https://wa.me/56923824688?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n",
     "instagram": "https://www.instagram.com/dronesem.spa/"
   },
   "resources": {
@@ -28,9 +34,9 @@
     "Fotogrametría Aérea",
     "Termografía Aérea",
     "Búsqueda y Rescate",
-    "Cableado con Dron (Tendido de hilo guía)",
-    "Servicio Técnico y Arriendo de Drones RPA",
-    "Academia de Drones (Certificación RPA DGAC)",
-    "Agricultura de Precisión"
+    "Filmaciones Aéreas y Transmisión en Vivo",
+    "Agricultura de Precisión",
+    "Arriendo de Drones y Pilotos RPA",
+    "Servicio Técnico de Drones"
   ]
 }

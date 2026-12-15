@@ -1,23 +1,18 @@
 /**
- * DRONES E&M (dronesem.cl) — Multi-Page Vanilla JS Controller
- * - Menú móvil y acordeones accesibles
- * - Carruseles responsivos (Academy, Tienda, Clientes Destacados, Blog, Instagram)
- * - Filtros y ordenamiento en vivo (Catálogo Cursos y Tienda)
- * - Bolsa de cotización persistente entre páginas (localStorage) con envío a WhatsApp
- * - Buscador global multipágina
- * - Formulario de contacto validado (WhatsApp + correo / listo para Formspree)
- * - Modales de artículos / opciones y burbuja WhatsApp cerrable
+ * DRONES E&M (dronesem.cl) — Controlador Multipágina Vanilla JS
+ * - Menú lateral offcanvas y acordeones multinivel accesibles
+ * - Carruseles responsivos (Clientes Destacados, Instagram @DRONESEM.SPA)
+ * - Buscador global multipágina (32 páginas vigentes)
+ * - Formulario de contacto validado (WhatsApp +569 23824688 y dronesmespa@gmail.com)
+ * - Modal de artículos / detalles y burbuja WhatsApp cerrable
  */
 
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '56947595443';
-  const CONTACT_EMAIL = 'contacto@dronesem.cl';
-  const CART_KEY = 'dronesem_quote_cart_v1';
+  const WHATSAPP_NUMBER = '56923824688';
+  const CONTACT_EMAIL = 'dronesmespa@gmail.com';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const formatCLP = (num) => '$' + Number(num || 0).toLocaleString('es-CL') + ' CLP';
 
   /* ==================== 1. MENÚ LATERAL OFFCANVAS Y ACORDEONES ==================== */
   const mobileMenu = document.getElementById('mobile-menu');
@@ -129,39 +124,32 @@
       }
     }
 
-    next() { this.goTo(this.index + 1); }
-    prev() { this.goTo(this.index - 1); }
-
     startAutoplay() {
-      if (prefersReducedMotion || this.autoplayMs <= 0 || this.maxIndex === 0) return;
+      if (!this.autoplayMs || prefersReducedMotion) return;
       this.stopAutoplay();
-      this.timer = window.setInterval(() => {
-        if (!this.paused && !document.hidden) this.next();
+      this.timer = setInterval(() => {
+        if (!this.paused && !document.hidden) this.goTo(this.index + 1);
       }, this.autoplayMs);
     }
 
     stopAutoplay() {
       if (this.timer) {
-        window.clearInterval(this.timer);
+        clearInterval(this.timer);
         this.timer = null;
       }
     }
 
     resetAutoplay() {
-      this.stopAutoplay();
-      this.startAutoplay();
+      if (this.autoplayMs) this.startAutoplay();
     }
 
     bind() {
-      if (this.prevBtn) this.prevBtn.addEventListener('click', () => { this.prev(); this.resetAutoplay(); });
-      if (this.nextBtn) this.nextBtn.addEventListener('click', () => { this.next(); this.resetAutoplay(); });
-
+      if (this.prevBtn) this.prevBtn.addEventListener('click', () => { this.goTo(this.index - 1); this.resetAutoplay(); });
+      if (this.nextBtn) this.nextBtn.addEventListener('click', () => { this.goTo(this.index + 1); this.resetAutoplay(); });
       this.root.addEventListener('mouseenter', () => { this.paused = true; });
       this.root.addEventListener('mouseleave', () => { this.paused = false; });
       this.root.addEventListener('focusin', () => { this.paused = true; });
-      this.root.addEventListener('focusout', (e) => {
-        if (!this.root.contains(e.relatedTarget)) this.paused = false;
-      });
+      this.root.addEventListener('focusout', () => { this.paused = false; });
 
       this.viewport.addEventListener('touchstart', (e) => {
         this.touchStartX = e.touches[0].clientX;
@@ -172,346 +160,22 @@
         this.touchDeltaX = e.touches[0].clientX - this.touchStartX;
       }, { passive: true });
       this.viewport.addEventListener('touchend', () => {
-        if (Math.abs(this.touchDeltaX) > 40) {
-          if (this.touchDeltaX < 0) this.next();
-          else this.prev();
-        }
+        if (Math.abs(this.touchDeltaX) > 42) this.goTo(this.index + (this.touchDeltaX < 0 ? 1 : -1));
         this.paused = false;
         this.resetAutoplay();
       }, { passive: true });
 
-      let rTimer = null;
+      let resizeTimer;
       window.addEventListener('resize', () => {
-        window.clearTimeout(rTimer);
-        rTimer = window.setTimeout(() => {
-          this.measure();
-          this.startAutoplay();
-        }, 120);
-      }, { passive: true });
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => this.measure(), 120);
+      });
     }
   }
 
   document.querySelectorAll('[data-carousel]').forEach((el) => new EmCarousel(el));
 
-  /* ==================== 3. BOLSA DE COTIZACIÓN PERSISTENTE (LOCALSTORAGE) ==================== */
-  const cartDrawer = document.getElementById('cart-drawer');
-  const cartBackdrop = document.getElementById('cart-backdrop');
-  const openCartBtn = document.getElementById('open-cart-btn');
-  const closeCartBtn = document.getElementById('close-cart-btn');
-  const cartItemsWrap = document.getElementById('cart-items');
-  const cartTotalEl = document.getElementById('cart-total');
-  const cartBadge = document.getElementById('cart-count-badge');
-  const cartSendWa = document.getElementById('cart-send-wa');
-
-  let cart = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-    if (Array.isArray(saved)) cart = saved;
-  } catch (_) {}
-
-  function saveCart() {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) {}
-  }
-
-  function openCart() {
-    if (!cartDrawer) return;
-    cartDrawer.classList.remove('hidden');
-    renderCart();
-  }
-
-  function closeCart() {
-    if (!cartDrawer) return;
-    cartDrawer.classList.add('hidden');
-  }
-
-  function renderCart() {
-    if (!cartItemsWrap || !cartTotalEl || !cartBadge) return;
-    const totalQty = cart.reduce((acc, it) => acc + it.qty, 0);
-    const totalPrice = cart.reduce((acc, it) => acc + it.qty * it.price, 0);
-
-    cartBadge.textContent = String(totalQty);
-    cartBadge.classList.toggle('hidden', totalQty === 0);
-    cartTotalEl.textContent = formatCLP(totalPrice);
-
-    if (!cart.length) {
-      cartItemsWrap.innerHTML = '<p class="text-navy/65 text-center py-10">Aún no has agregado cursos ni equipos a tu cotización.</p>';
-      return;
-    }
-
-    cartItemsWrap.innerHTML = cart
-      .map(
-        (it, idx) => `
-      <div class="flex items-start justify-between gap-3 p-3 rounded-ref border border-navy/10 bg-band/30">
-        <div>
-          <p class="font-bold text-navy leading-snug">${it.name}</p>
-          <p class="text-[12px] text-navy/70 mt-0.5">${it.qty} × ${formatCLP(it.price)}</p>
-        </div>
-        <button type="button" data-remove-cart="${idx}" class="text-navy/50 hover:text-red-600 font-bold text-lg px-1" aria-label="Eliminar ítem">×</button>
-      </div>`
-      )
-      .join('');
-
-    cartItemsWrap.querySelectorAll('[data-remove-cart]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        cart.splice(Number(btn.dataset.removeCart), 1);
-        saveCart();
-        renderCart();
-      });
-    });
-  }
-
-  document.querySelectorAll('[data-cart-item]').forEach((box) => {
-    const minus = box.querySelector('.qty-minus');
-    const plus = box.querySelector('.qty-plus');
-    const valEl = box.querySelector('.qty-val');
-    const addBtn = box.querySelector('.add-to-cart-btn');
-    let qty = 1;
-
-    if (minus) minus.addEventListener('click', () => { qty = Math.max(1, qty - 1); if (valEl) valEl.textContent = String(qty); });
-    if (plus) plus.addEventListener('click', () => { qty = Math.min(99, qty + 1); if (valEl) valEl.textContent = String(qty); });
-    if (addBtn) {
-      addBtn.addEventListener('click', () => {
-        const name = box.dataset.name;
-        const price = Number(box.dataset.price || 0);
-        const existing = cart.find((c) => c.name === name);
-        if (existing) existing.qty += qty;
-        else cart.push({ name, price, qty });
-        saveCart();
-        openCart();
-      });
-    }
-  });
-
-  if (openCartBtn) openCartBtn.addEventListener('click', openCart);
-  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
-  if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
-  renderCart();
-
-  if (cartSendWa) {
-    cartSendWa.addEventListener('click', () => {
-      if (!cart.length) {
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola, quiero mas información')}`, '_blank', 'noopener,noreferrer');
-        return;
-      }
-      const lines = [
-        'Hola Drones E&M, solicito cotización por los siguientes ítems:',
-        ...cart.map((it) => `- ${it.qty}x ${it.name} (${formatCLP(it.price * it.qty)})`),
-        `Total referencial: ${formatCLP(cart.reduce((s, it) => s + it.qty * it.price, 0))}`
-      ];
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  /* ==================== 4. FILTROS DE CATÁLOGO (CURSOS / TIENDA) ==================== */
-  const filterDrawer = document.getElementById('filter-drawer');
-  const openFilterBtn = document.getElementById('open-filter-btn');
-  const closeFilterBtn = document.getElementById('close-filter-btn');
-  const filterBackdrop = document.getElementById('filter-backdrop');
-  const applyFiltersBtn = document.getElementById('apply-filters-btn');
-  const resetFiltersBtn = document.getElementById('reset-filters-btn');
-  const catalogGrid = document.getElementById('catalog-grid');
-  const catalogCount = document.getElementById('catalog-count');
-  const sortSelect = document.getElementById('filter-sort');
-
-  function setFilterDrawer(open) {
-    if (!filterDrawer) return;
-    filterDrawer.classList.toggle('hidden', !open);
-  }
-
-  if (openFilterBtn) openFilterBtn.addEventListener('click', () => setFilterDrawer(true));
-  if (closeFilterBtn) closeFilterBtn.addEventListener('click', () => setFilterDrawer(false));
-  if (filterBackdrop) filterBackdrop.addEventListener('click', () => setFilterDrawer(false));
-
-  function applyCatalogFilter() {
-    if (!catalogGrid) return;
-    const cards = Array.from(catalogGrid.querySelectorAll('[data-catalog-card]'));
-    const checkedCats = Array.from(document.querySelectorAll('.filter-cat-checkbox:checked')).map((c) => c.value);
-    const sortMode = sortSelect ? sortSelect.value : 'default';
-
-    // Sort
-    cards.sort((a, b) => {
-      const pa = Number(a.dataset.price || 0);
-      const pb = Number(b.dataset.price || 0);
-      const na = (a.dataset.title || '').toLowerCase();
-      const nb = (b.dataset.title || '').toLowerCase();
-      const ia = Number(a.dataset.order || 0);
-      const ib = Number(b.dataset.order || 0);
-      if (sortMode === 'price-asc') return pa - pb;
-      if (sortMode === 'price-desc') return pb - pa;
-      if (sortMode === 'name-asc') return na.localeCompare(nb);
-      if (sortMode === 'name-desc') return nb.localeCompare(na);
-      return ia - ib;
-    });
-
-    let visible = 0;
-    cards.forEach((card) => {
-      catalogGrid.appendChild(card);
-      const cat = card.dataset.category || '';
-      const show = !checkedCats.length || checkedCats.includes(cat);
-      card.classList.toggle('hidden', !show);
-      if (show) visible++;
-    });
-
-    if (catalogCount) {
-      catalogCount.textContent = visible
-        ? `1-${visible} de ${visible} productos`
-        : '0 productos encontrados';
-    }
-  }
-
-  // Apply URL ?cat=... filter automatically if linked from navbar dropdowns!
-  if (catalogGrid) {
-    const params = new URLSearchParams(window.location.search);
-    const urlCat = params.get('cat');
-    if (urlCat) {
-      document.querySelectorAll('.filter-cat-checkbox').forEach((cb) => {
-        cb.checked = cb.value === urlCat;
-      });
-      applyCatalogFilter();
-    }
-  }
-
-  if (applyFiltersBtn) {
-    applyFiltersBtn.addEventListener('click', () => {
-      applyCatalogFilter();
-      setFilterDrawer(false);
-    });
-  }
-  if (resetFiltersBtn) {
-    resetFiltersBtn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-cat-checkbox').forEach((cb) => { cb.checked = false; });
-      if (sortSelect) sortSelect.value = 'default';
-      applyCatalogFilter();
-      setFilterDrawer(false);
-    });
-  }
-
-  /* ==================== 5. BUSCADOR MULTIPÁGINA ==================== */
-  const searchModal = document.getElementById('search-modal');
-  const openSearchBtn = document.getElementById('open-search-btn');
-  const closeSearchBtn = document.getElementById('close-search-btn');
-  const searchInput = document.getElementById('search-input');
-  const searchResults = document.getElementById('search-results');
-
-  const SITE_PAGES = [
-    { label: 'Inicio — Drones E&M', cat: 'Principal', href: 'index.html' },
-    { label: 'Sobre Nosotros — Misión, Visión y AOC 1659', cat: 'Empresa', href: 'sobre-nosotros.html' },
-    { label: 'Grandes Clientes y Sectores', cat: 'Clientes', href: 'clientes.html' },
-    { label: 'Blog y Post | Drones E&M', cat: 'Blog', href: 'blog.html' },
-    { label: 'Todos los Servicios con Drones', cat: 'Servicios', href: 'servicios.html' },
-    { label: 'Inspecciones Aéreas', cat: 'Inspecciones', href: 'inspecciones-aereas.html' },
-    { label: 'Edificios Comerciales — Inspección Estructural', cat: 'Inspecciones', href: 'edificios-comerciales.html' },
-    { label: 'Minería y Explotación en Minas', cat: 'Inspecciones', href: 'mineria.html' },
-    { label: 'Energía y Alta Tensión', cat: 'Inspecciones', href: 'energia-alta-tension.html' },
-    { label: 'Tendido de Hilo Guía y Cableado con Drones', cat: 'Energía', href: 'cableado-con-dron.html' },
-    { label: 'Carreteras y Ferrocarriles', cat: 'Inspecciones', href: 'carreteras-ferrocarriles.html' },
-    { label: 'Infraestructura Crítica con Drones', cat: 'Inspecciones', href: 'infraestructura-critica.html' },
-    { label: 'Tendido de Hilo Guía para Fibra Óptica', cat: 'Infraestructura', href: 'tendido-fibra-optica.html' },
-    { label: 'Torres de Telecomunicaciones', cat: 'Infraestructura', href: 'torres-telecomunicaciones.html' },
-    { label: 'Parques Eólicos — Inspección de Aerogeneradores', cat: 'Inspecciones', href: 'parques-eolicos.html' },
-    { label: 'Plantas Solares — Termografía Fotovoltaica', cat: 'Inspecciones', href: 'plantas-solares.html' },
-    { label: 'Izaje de Materiales con Drones', cat: 'Carga', href: 'izaje-materiales.html' },
-    { label: 'Fotogrametría Aérea (RGB y LiDAR)', cat: 'Fotogrametría', href: 'fotogrametria-aerea.html' },
-    { label: 'Termografía Aérea', cat: 'Fotogrametría', href: 'termografia-aerea.html' },
-    { label: 'Seguridad y Vigilancia con Drones', cat: 'Seguridad', href: 'seguridad-y-vigilancia.html' },
-    { label: 'Búsqueda de Vehículos y Maquinaria Robada', cat: 'Seguridad', href: 'busqueda-vehiculos.html' },
-    { label: 'Seguridad Integral de Fronteras', cat: 'Seguridad', href: 'seguridad-fronteras.html' },
-    { label: 'Peritaje e Investigación Privada con Drones', cat: 'Seguridad', href: 'peritaje-investigacion.html' },
-    { label: 'Búsqueda y Rescate en Emergencias', cat: 'Seguridad', href: 'busqueda-y-rescate.html' },
-    { label: 'Filmaciones Aéreas', cat: 'Filmaciones', href: 'filmaciones-aereas.html' },
-    { label: 'Producción Cinematográfica con Drones', cat: 'Filmaciones', href: 'produccion-cinematografica.html' },
-    { label: 'Transmisión en Vivo con Drones', cat: 'Filmaciones', href: 'transmision-en-vivo.html' },
-    { label: 'Filmaciones Aéreas para Bodas y Matrimonios', cat: 'Filmaciones', href: 'bodas.html' },
-    { label: 'Agricultura de Precisión Multiespectral', cat: 'Agricultura', href: 'agricultura-de-precision.html' },
-    { label: 'Conteo de Plantas con IA y Drones', cat: 'Agricultura', href: 'conteo-plantas.html' },
-    { label: 'Fertilización y Fumigación con Drones', cat: 'Agricultura', href: 'fertilizacion-fumigacion.html' },
-    { label: 'Arriendo de Drones Profesionales', cat: 'Servicio', href: 'arriendo-de-drones.html' },
-    { label: 'Academia de Drones — Cursos de Drones', cat: 'Academy', href: 'cursos.html' },
-    { label: 'Catálogo de Cursos RPA DGAC', cat: 'Academy', href: 'cursos-catalogo.html' },
-    { label: 'Tienda Drones E&M — Equipos, Motores, Frames, Baterías', cat: 'Tienda', href: 'tienda.html' },
-    { label: 'Contacto — Mándanos un Mensaje', cat: 'Contacto', href: 'contacto.html' }
-  ];
-
-  function renderSearch(q = '') {
-    if (!searchResults) return;
-    const term = q.trim().toLowerCase();
-    const matches = SITE_PAGES.filter((it) => !term || it.label.toLowerCase().includes(term) || it.cat.toLowerCase().includes(term));
-    if (!matches.length) {
-      searchResults.innerHTML = '<li class="py-4 text-center text-navy/60">No se encontraron páginas para tu búsqueda.</li>';
-      return;
-    }
-    searchResults.innerHTML = matches
-      .map(
-        (m) => `
-      <li>
-        <a href="${m.href}" class="w-full py-2.5 px-2 flex items-center justify-between hover:bg-band/50 rounded-ref">
-          <span class="font-semibold text-navy">${m.label}</span>
-          <span class="text-[11px] font-bold uppercase text-ocean">${m.cat}</span>
-        </a>
-      </li>`
-      )
-      .join('');
-  }
-
-  if (openSearchBtn && searchModal) {
-    openSearchBtn.addEventListener('click', () => {
-      searchModal.showModal();
-      renderSearch('');
-      if (searchInput) { searchInput.value = ''; searchInput.focus(); }
-    });
-  }
-  if (closeSearchBtn && searchModal) closeSearchBtn.addEventListener('click', () => searchModal.close());
-  if (searchModal) searchModal.addEventListener('click', (e) => { if (e.target === searchModal) searchModal.close(); });
-  if (searchInput) searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
-
-  /* ==================== 6. MODAL DE ARTÍCULO / OPCIONES DE CURSO ==================== */
-  const MODAL_DB = {
-    'curso-pack': {
-      kicker: 'Drones E&M — Academy',
-      title: 'Obtención Credencial Operador RPA — Modalidad Semipresencial',
-      image: 'assets/images/services/academia-drones.webp',
-      summary: 'Programa teórico online + práctico presencial en terreno orientado a la obtención de la credencial de operador RPA ante la DGAC en Chile.',
-      bullets: [
-        'Módulo teórico en normativa aeronáutica DAN 151 / DAN 91, meteorología y seguridad.',
-        'Práctica presencial de mecánica, calibración y maniobras de vuelo.',
-        'Valor referencial desde $160.000 CLP (consulta próximas fechas).'
-      ]
-    },
-    'art-aoc': {
-      kicker: 'Blog Drones E&M · Normativa DGAC',
-      title: '¿Qué es la certificación AOC 1659 y por qué es crucial en Chile?',
-      image: 'assets/images/hero-drone.webp',
-      summary: 'El Certificado de Operador Aéreo (AOC) otorgado por la DGAC conforme a la DAN 119 Capítulo "D" acredita legalmente a la empresa para realizar trabajos aéreos comerciales en territorio nacional.',
-      bullets: [
-        'Cumplimiento integral de registros DGAC, seguros JAC y pilotos habilitados.',
-        'Requisito fundamental para operar en minería, energía, obras civiles e instituciones públicas.',
-        'Reduce riesgos legales y operacionales en proyectos críticos.'
-      ]
-    },
-    'art-licencia': {
-      kicker: 'Blog Drones E&M · Academia RPA',
-      title: '¿Cómo Obtener la Licencia de Drones en Chile?',
-      image: 'assets/images/services/academia-drones.webp',
-      summary: 'Guía práctica para acreditar tus conocimientos teóricos y prácticos ante la Dirección General de Aeronáutica Civil (DGAC) y volar drones legalmente en Chile.',
-      bullets: [
-        'Capacitación en normativa vigente DAN 151 y DAN 91.',
-        'Registro de aeronave RPA y contratación de seguro ante la JAC.',
-        'Solicitud de autorización de vuelo específica antes de cada misión.'
-      ]
-    },
-    'art-sanciones': {
-      kicker: 'Blog Drones E&M · Seguridad Aeronáutica',
-      title: '¿Cuáles son las sanciones por volar sin Credencial DGAC?',
-      image: 'assets/images/services/inspecciones-aereas.webp',
-      summary: 'El incumplimiento de la normativa aeronáutica chilena expone a operadores y mandantes a sanciones administrativas y penales.',
-      bullets: [
-        'Multas desde las 50 hasta las 500 UTM según la gravedad de la infracción.',
-        'Posible presidio menor al poner en riesgo personas o espacio aéreo controlado.',
-        'Trabaja siempre con operadores certificados AOC 1659 como Drones E&M.'
-      ]
-    }
-  };
-
+  /* ==================== 3. MODAL DE DETALLE (BLOG / ARTÍCULOS) ==================== */
   const detailModal = document.getElementById('detail-modal');
   const modalClose = document.getElementById('modal-close');
   const modalImage = document.getElementById('modal-image');
@@ -521,107 +185,236 @@
   const modalList = document.getElementById('modal-list');
   const modalWaCta = document.getElementById('modal-wa-cta');
 
-  function openModal(key) {
-    const item = MODAL_DB[key];
+  const BLOG_ARTICLES = {
+    'blog-normativa-dgac': {
+      kicker: 'Normativa Aeronáutica · Chile',
+      title: 'Marco legal DGAC y permisos de vuelo para operaciones RPA',
+      image: 'assets/images/services/inspecciones-aereas.webp',
+      summary: 'En Chile toda operación aérea comercial con drones debe operar bajo registro oficial ante la DGAC, pilotos habilitados, seguro JAC vigente y autorización específica según la zona de sobrevuelo.',
+      bullets: [
+        'Certificación AOC 1659 conforme a DAN 119 Capítulo "D".',
+        'Póliza de responsabilidad civil frente a terceros aprobada por la JAC.',
+        'Evaluación de espacio aéreo y gestión de permisos antes de cada misión.',
+        'Operación segura en zonas urbanas, industriales, costeras y remotas.'
+      ],
+      waMsg: 'Hola Drones E&M, quiero consultar sobre operaciones certificadas AOC 1659.'
+    },
+    'blog-fotogrametria-topografia': {
+      kicker: 'Ingeniería y Topografía',
+      title: 'Ventajas de la fotogrametría aérea con drones frente a métodos tradicionales',
+      image: 'assets/images/services/fotogrametria-aerea.webp',
+      summary: 'La integración de vuelos autónomos con apoyo geodésico RTK y puntos de control en terreno permite levantar decenas de hectáreas en pocas horas con precisión centimétrica.',
+      bullets: [
+        'Ortomosaicos georreferenciados en alta resolución.',
+        'Modelos digitales de superficie (DSM) y terreno (DTM).',
+        'Cálculo preciso de volúmenes, acopios y cortes de tierra.',
+        'Entregables listos para AutoCAD, Civil 3D, QGIS y plataformas BIM.'
+      ],
+      waMsg: 'Hola Drones E&M, necesito cotizar un levantamiento fotogramétrico.'
+    },
+    'blog-termografia-solar': {
+      kicker: 'Energía y Eficiencia',
+      title: 'Detección temprana de anomalías térmicas en plantas solares e instalaciones',
+      image: 'assets/images/services/termografia-aerea.webp',
+      summary: 'Las cámaras termográficas radiométricas aerotransportadas detectan celdas sobrecalentadas, conexiones defectuosas y pérdidas térmicas sin detener la operación ni exponer al personal.',
+      bullets: [
+        'Identificación precisa de puntos calientes en paneles y tableros.',
+        'Localización georreferenciada de cada hallazgo en plano técnico.',
+        'Informes con imágenes térmicas y RGB comparadas lado a lado.',
+        'Reducción significativa de tiempos de revisión en terreno.'
+      ],
+      waMsg: 'Hola Drones E&M, quiero cotizar una inspección termográfica con drones.'
+    },
+    'blog-seguridad-eventos': {
+      kicker: 'Seguridad y Cobertura Aérea',
+      title: 'Monitoreo aéreo en tiempo real para recintos deportivos, eventos y empresas',
+      image: 'assets/images/services/seguridad-vigilancia.webp',
+      summary: 'Desde instalaciones deportivas hasta parques industriales y predios extensos, el apoyo aéreo con transmisión en vivo y sensores ópticos amplía la visibilidad y capacidad de respuesta.',
+      bullets: [
+        'Transmisión de video en directo a central de control o producción.',
+        'Cobertura aérea de recintos deportivos, eventos y actividades corporativas.',
+        'Rondas preventivas diurnas y nocturnas con cámara térmica.',
+        'Planificación de vuelos segura y ajustada a cada recinto.'
+      ],
+      waMsg: 'Hola Drones E&M, quiero consultar sobre vigilancia o cobertura aérea con drones.'
+    }
+  };
+
+  function openDetailModal(item) {
     if (!detailModal || !item) return;
-    modalImage.src = item.image;
-    modalImage.alt = item.title;
-    modalKicker.textContent = item.kicker;
-    modalTitle.textContent = item.title;
-    modalSummary.textContent = item.summary;
-    modalList.innerHTML = item.bullets
-      .map((b) => `<li class="flex items-start gap-2"><span class="text-ocean font-bold">•</span><span>${b}</span></li>`)
-      .join('');
-    modalWaCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hola, quiero mas información sobre ${item.title}`)}`;
+    if (modalImage) { modalImage.src = item.image; modalImage.alt = item.title; }
+    if (modalKicker) modalKicker.textContent = item.kicker || 'Drones E&M';
+    if (modalTitle) modalTitle.textContent = item.title;
+    if (modalSummary) modalSummary.textContent = item.summary;
+    if (modalList) {
+      modalList.innerHTML = '';
+      (item.bullets || []).forEach((line) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+        li.innerHTML = `<span class="text-brandRed font-bold mt-0.5">•</span><span>${line}</span>`;
+        modalList.appendChild(li);
+      });
+    }
+    if (modalWaCta) {
+      modalWaCta.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(item.waMsg || 'Hola, quiero mas información')}`;
+    }
     if (typeof detailModal.showModal === 'function') detailModal.showModal();
   }
 
-  document.querySelectorAll('[data-open-modal]').forEach((b) => {
-    b.addEventListener('click', () => openModal(b.dataset.openModal));
+  document.querySelectorAll('[data-article-key]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const data = BLOG_ARTICLES[btn.dataset.articleKey];
+      if (data) openDetailModal(data);
+    });
   });
+
   if (modalClose && detailModal) modalClose.addEventListener('click', () => detailModal.close());
-  if (detailModal) detailModal.addEventListener('click', (e) => { if (e.target === detailModal) detailModal.close(); });
-
-  /* ==================== 7. FORMULARIO DE CONTACTO (CONTACTO.HTML) ==================== */
-  const contactForm = document.getElementById('contact-form');
-  const feedbackEl = document.getElementById('form-feedback');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = (contactForm.querySelector('#cf-email')?.value || '').trim();
-      const name = (contactForm.querySelector('#cf-name')?.value || '').trim();
-      const phone = (contactForm.querySelector('#cf-phone')?.value || '').trim();
-      const message = (contactForm.querySelector('#cf-message')?.value || '').trim();
-
-      if (!email || !name || !message) {
-        if (feedbackEl) {
-          feedbackEl.textContent = 'Por favor completa los campos obligatorios (E-mail, Nombre y Mensaje).';
-          feedbackEl.className = 'text-[13px] font-semibold text-red-600 mt-3';
-        }
-        return;
+  if (detailModal) {
+    detailModal.addEventListener('click', (e) => {
+      const rect = detailModal.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        detailModal.close();
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (feedbackEl) {
-          feedbackEl.textContent = 'Por favor ingresa un E-mail válido.';
-          feedbackEl.className = 'text-[13px] font-semibold text-red-600 mt-3';
-        }
-        return;
-      }
-
-      const bodyLines = [
-        'Hola Drones E&M, te escribo desde el formulario de contacto:',
-        `Nombre: ${name}`,
-        `E-mail: ${email}`,
-        phone ? `Teléfono: ${phone}` : null,
-        `Mensaje: ${message}`
-      ].filter(Boolean);
-
-      if (feedbackEl) {
-        feedbackEl.textContent = '¡Mensaje preparado! Abriendo canal directo con Drones E&M...';
-        feedbackEl.className = 'text-[13px] font-semibold text-emerald-700 mt-3';
-      }
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(bodyLines.join('\n'))}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
 
-  /* ==================== 8. BURBUJA WHATSAPP CERRABLE & ESC ==================== */
+  /* ==================== 4. BUSCADOR GLOBAL MULTIPÁGINA ==================== */
+  const searchModal = document.getElementById('search-modal');
+  const openSearchBtn = document.getElementById('open-search-btn');
+  const closeSearchBtn = document.getElementById('close-search-btn');
+  const searchInput = document.getElementById('search-input');
+  const searchResults = document.getElementById('search-results');
+
+  const SITE_INDEX = [
+    { label: 'Inicio — Operaciones Aéreas con Drones en Chile', href: 'index.html', cat: 'Principal' },
+    { label: 'Sobre Nosotros — Drones E&M SpA (Penco, Región del Bío-Bío)', href: 'sobre-nosotros.html', cat: 'Empresa' },
+    { label: 'Nuestros Clientes — Canchas Covili y sectores atendidos', href: 'clientes.html', cat: 'Empresa' },
+    { label: 'Blog y Artículos — Drones E&M', href: 'blog.html', cat: 'Empresa' },
+    { label: 'Servicios con Drones — Catálogo completo', href: 'servicios.html', cat: 'Servicios' },
+    { label: 'Inspecciones Aéreas con Drones', href: 'inspecciones-aereas.html', cat: 'Inspecciones' },
+    { label: 'Inspección de Edificios Comerciales', href: 'edificios-comerciales.html', cat: 'Inspecciones' },
+    { label: 'Minería y Control de Faenas con Drones', href: 'mineria.html', cat: 'Inspecciones' },
+    { label: 'Inspección de Energía y Alta Tensión', href: 'energia-alta-tension.html', cat: 'Inspecciones' },
+    { label: 'Inspección de Carreteras y Ferrocarriles', href: 'carreteras-ferrocarriles.html', cat: 'Inspecciones' },
+    { label: 'Inspección de Infraestructura Crítica', href: 'infraestructura-critica.html', cat: 'Inspecciones' },
+    { label: 'Tendido de Hilo Guía para Fibra Óptica', href: 'tendido-fibra-optica.html', cat: 'Infraestructura' },
+    { label: 'Inspección de Torres de Telecomunicaciones', href: 'torres-telecomunicaciones.html', cat: 'Infraestructura' },
+    { label: 'Inspección de Parques Eólicos', href: 'parques-eolicos.html', cat: 'Inspecciones' },
+    { label: 'Inspección de Plantas Solares', href: 'plantas-solares.html', cat: 'Inspecciones' },
+    { label: 'Izaje y Transporte Aéreo de Materiales', href: 'izaje-materiales.html', cat: 'Plantas Solares' },
+    { label: 'Fotogrametría Aérea y Topografía con Drones', href: 'fotogrametria-aerea.html', cat: 'Servicios' },
+    { label: 'Termografía Aérea Radiométrica', href: 'termografia-aerea.html', cat: 'Servicios' },
+    { label: 'Seguridad y Vigilancia Aérea con Drones', href: 'seguridad-y-vigilancia.html', cat: 'Seguridad' },
+    { label: 'Búsqueda y Rastreo de Vehículos', href: 'busqueda-vehiculos.html', cat: 'Seguridad' },
+    { label: 'Seguridad Integral de Fronteras y Predios', href: 'seguridad-fronteras.html', cat: 'Seguridad' },
+    { label: 'Peritaje e Investigación Aérea', href: 'peritaje-investigacion.html', cat: 'Seguridad' },
+    { label: 'Búsqueda y Rescate en Emergencias', href: 'busqueda-y-rescate.html', cat: 'Seguridad' },
+    { label: 'Filmaciones Aéreas y Audiovisual 4K', href: 'filmaciones-aereas.html', cat: 'Filmaciones' },
+    { label: 'Producción Cinematográfica con Drones', href: 'produccion-cinematografica.html', cat: 'Filmaciones' },
+    { label: 'Transmisión Aérea en Vivo (Eventos y Deporte)', href: 'transmision-en-vivo.html', cat: 'Filmaciones' },
+    { label: 'Filmación Aérea de Bodas y Eventos', href: 'bodas.html', cat: 'Filmaciones' },
+    { label: 'Agricultura de Precisión y Multiespectral NDVI', href: 'agricultura-de-precision.html', cat: 'Agricultura' },
+    { label: 'Conteo de Plantas y Cultivos con Drones', href: 'conteo-plantas.html', cat: 'Agricultura' },
+    { label: 'Fertilización y Fumigación con Drones', href: 'fertilizacion-fumigacion.html', cat: 'Agricultura' },
+    { label: 'Arriendo de Drones y Pilotos RPA', href: 'arriendo-de-drones.html', cat: 'Servicios' },
+    { label: 'Contacto, Dirección en Penco y Servicio Técnico', href: 'contacto.html', cat: 'Contacto' }
+  ];
+
+  function renderSearch(query) {
+    if (!searchResults) return;
+    const q = (query || '').trim().toLowerCase();
+    const matches = SITE_INDEX.filter((item) =>
+      !q || item.label.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q)
+    );
+    searchResults.innerHTML = '';
+    if (!matches.length) {
+      searchResults.innerHTML = '<li class="py-3 text-ink/70">No encontramos resultados. Escríbenos directo por WhatsApp (+569 23824688).</li>';
+      return;
+    }
+    matches.slice(0, 12).forEach((item) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a href="${item.href}" class="flex items-center justify-between py-2.5 hover:text-brandRed transition-colors"><span class="font-medium">${item.label}</span><span class="text-[11px] uppercase tracking-wide text-brandRed font-bold ml-3 shrink-0">${item.cat}</span></a>`;
+      searchResults.appendChild(li);
+    });
+  }
+
+  if (openSearchBtn && searchModal) {
+    openSearchBtn.addEventListener('click', () => {
+      renderSearch('');
+      if (typeof searchModal.showModal === 'function') searchModal.showModal();
+      setTimeout(() => { if (searchInput) searchInput.focus(); }, 60);
+    });
+  }
+  if (closeSearchBtn && searchModal) closeSearchBtn.addEventListener('click', () => searchModal.close());
+  if (searchInput) searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+  if (searchModal) {
+    searchModal.addEventListener('click', (e) => {
+      const rect = searchModal.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        searchModal.close();
+      }
+    });
+  }
+
+  /* ==================== 5. FORMULARIO DE CONTACTO ==================== */
+  const contactForm = document.getElementById('contact-form');
+  const formFeedback = document.getElementById('form-feedback');
+
+  if (contactForm && formFeedback) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = (contactForm.nombre?.value || '').trim();
+      const email = (contactForm.email?.value || '').trim();
+      const telefono = (contactForm.telefono?.value || '').trim();
+      const servicio = (contactForm.servicio?.value || 'Consulta general').trim();
+      const mensaje = (contactForm.mensaje?.value || '').trim();
+
+      if (!nombre || !email || !mensaje) {
+        formFeedback.textContent = 'Por favor completa tu nombre, correo electrónico y mensaje.';
+        formFeedback.className = 'text-[13px] font-semibold text-brandRed';
+        formFeedback.classList.remove('hidden');
+        return;
+      }
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) {
+        formFeedback.textContent = 'Ingresa un correo electrónico válido.';
+        formFeedback.className = 'text-[13px] font-semibold text-brandRed';
+        formFeedback.classList.remove('hidden');
+        return;
+      }
+
+      const textoWa = `Hola Drones E&M, soy ${nombre}.\nServicio de interés: ${servicio}\nCorreo: ${email}${telefono ? '\nTeléfono: ' + telefono : ''}\nMensaje: ${mensaje}`;
+      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(textoWa)}`;
+      const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Cotización Web — ' + servicio)}&body=${encodeURIComponent(textoWa)}`;
+
+      formFeedback.innerHTML = `¡Solicitud lista! Puedes enviarla de inmediato por <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-brandRed">WhatsApp (+569 23824688)</a> o por <a href="${mailHref}" class="underline font-bold text-ink">correo (${CONTACT_EMAIL})</a>.`;
+      formFeedback.className = 'text-[13px] font-medium text-ink bg-band/70 border border-ink/20 rounded-[5px] p-3.5';
+      formFeedback.classList.remove('hidden');
+
+      window.open(waHref, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  /* ==================== 6. BURBUJA WHATSAPP CERRABLE ==================== */
   const waBubble = document.getElementById('wa-speech-bubble');
   const waBubbleClose = document.getElementById('wa-bubble-close');
   if (waBubble && waBubbleClose) {
-    waBubbleClose.addEventListener('click', () => waBubble.classList.add('hidden'));
+    waBubbleClose.addEventListener('click', () => { waBubble.style.display = 'none'; });
   }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      setMobileMenu(false);
-      closeCart();
-      setFilterDrawer(false);
-    }
-  });
-
-  /* ==================== 9. SCROLL REVEAL (AOS-STYLE) ==================== */
-  const aosNodes = Array.from(document.querySelectorAll('[data-aos]'));
-  if (!prefersReducedMotion && 'IntersectionObserver' in window && aosNodes.length) {
+  /* ==================== 7. REVELADO SUAVE AL SCROLL ==================== */
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('has-motion');
-    const obs = new IntersectionObserver(
-      (entries, o) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add('is-visible');
-            o.unobserve(en.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
-    );
-    aosNodes.forEach((n) => {
-      if (n.getBoundingClientRect().top < window.innerHeight * 0.94) n.classList.add('is-visible');
-      else obs.observe(n);
-    });
-  } else {
-    aosNodes.forEach((n) => n.classList.add('is-visible'));
+    const targets = document.querySelectorAll('[data-aos]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    targets.forEach((t) => io.observe(t));
   }
 })();

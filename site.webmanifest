@@ -1,11 +1,11 @@
 {
-  "name": "Dronesem | Servicios Aéreos con Drones en Chile",
-  "short_name": "Dronesem",
-  "description": "Servicios con drones profesionales e industriales en Chile con certificación AOC 1659 DGAC.",
+  "name": "Drones E&M | Operaciones Aéreas con Drones en Chile",
+  "short_name": "Drones E&M",
+  "description": "Operaciones aéreas profesionales con drones desde Penco, Región del Bío-Bío para todo Chile. Certificación AOC 1659 DGAC.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#060B16",
-  "theme_color": "#0B66FF",
+  "background_color": "#FCE9C8",
+  "theme_color": "#111111",
   "lang": "es-CL",
   "icons": [
     {

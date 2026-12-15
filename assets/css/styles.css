@@ -1,81 +1,43 @@
 /* ==========================================================================
-   DRONES E&M (dronesem.cl) — Companion Styles for Tailwind CSS
-   Replica exacta de soludrones.cl: paleta (#003654 / #013A63 / #E7E5E5),
-   Montserrat, subrayados de 130px, carruseles, filtros y widgets flotantes.
+   DRONES E&M (dronesem.cl) — Identidad Visual Rojo, Negro y Beige Oficial
+   Paleta extraída directamente del logotipo oficial de Drones E&M SpA:
+   - Fondo Beige oficial: #FCE9C8  |  Banda Beige cálida: #F1DBB3
+   - Superficie Tarjetas: #FFF9EE  |  Negro Obsidiana:    #111111
+   - Rojo Carmesí Marca:  #D90404  |  Rojo Hover/Texto:   #B00000
    ========================================================================== */
 
 :root {
-  --brand-navy: #003654;
-  --brand-btn: #013A63;
-  --brand-btn-hover: #025FA2;
-  --brand-ocean: #007EA7;
-  --brand-band: #E7E5E5;
+  --brand-beige: #FCE9C8;
+  --brand-band: #F1DBB3;
+  --brand-card: #FFF9EE;
+  --brand-ink: #111111;
+  --brand-ink-soft: #2B241D;
+  --brand-red: #D90404;
+  --brand-red-dark: #A80000;
+  --brand-red-bright: #EF0202;
+  --brand-cream: #F9F2E4;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  scroll-padding-top: 86px;
 }
 
 body {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 15px;
-  color: var(--brand-navy);
-  background-color: #FFFFFF;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
+  background-color: var(--brand-beige);
+  color: var(--brand-ink);
+  overflow-x: hidden;
 }
 
-/* ==================== HEADING UNDERLINE (130px x 2px exacto) ==================== */
-.section-heading-wrap {
-  position: relative;
-  text-align: center;
-  margin-bottom: 2.25rem;
-}
-
-.section-heading-rule {
-  position: relative;
-  width: 100%;
-  height: 1px;
-  background: rgba(0, 54, 84, 0.12);
-  margin-top: 0.9rem;
-}
-
-.section-heading-rule::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 130px;
-  height: 2px;
-  background-color: var(--brand-navy);
-}
-
-/* ==================== ACTIVE NAV TAB UNDERLINE ==================== */
-.nav-top-link {
-  position: relative;
-}
-
-.nav-top-link.is-current::after {
-  content: '';
-  position: absolute;
-  left: 0.625rem;
-  right: 0.625rem;
-  bottom: 0;
-  height: 2px;
-  background-color: var(--brand-navy);
-}
-
-/* ==================== DESKTOP MULTI-LEVEL DROPDOWN & FLYOUT MENUS ==================== */
-.nav-dropdown-panel {
+/* ==================== MULTI-LEVEL DESKTOP DROPDOWN & FLYOUTS ==================== */
+.nav-dropdown-item .nav-dropdown-panel {
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
-  transition: opacity 160ms var(--ease-smooth), transform 160ms var(--ease-smooth), visibility 160ms;
   pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms var(--ease-smooth), visibility 180ms ease;
 }
 
 .nav-dropdown-item:hover > .nav-dropdown-panel,
@@ -86,25 +48,41 @@ body {
   pointer-events: auto;
 }
 
-.nav-dropdown-item:hover > a .nav-chevron {
+.nav-dropdown-item:hover > .nav-top-link .nav-chevron,
+.nav-dropdown-item:focus-within > .nav-top-link .nav-chevron {
   transform: rotate(180deg);
 }
 
-/* Level 2 & Level 3 right-flying submenus (matching Soludrones exact cascading panels) */
+.nav-top-link.is-current {
+  color: var(--brand-red);
+  position: relative;
+}
+
+.nav-top-link.is-current::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--brand-red);
+}
+
+/* Nested Flyout Submenus (Level 2 -> Level 3 -> Level 4) */
 .nav-sub-item {
   position: relative;
 }
 
-.nav-flyout {
+.nav-sub-item > .nav-flyout {
   position: absolute;
   top: -1px;
   left: 100%;
   padding-left: 2px;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(6px);
-  transition: opacity 150ms var(--ease-smooth), transform 150ms var(--ease-smooth), visibility 150ms;
+  transform: translateX(4px);
   pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms var(--ease-smooth), visibility 160ms ease;
   z-index: 60;
 }
 
@@ -116,115 +94,175 @@ body {
   pointer-events: auto;
 }
 
-/* For menus near the right edge of the screen (like Tienda-Drones), fly out to the left cleanly */
-.nav-flyout-left {
+.nav-sub-item > .nav-flyout.nav-flyout-left {
   left: auto;
   right: 100%;
   padding-left: 0;
   padding-right: 2px;
-  transform: translateX(-6px);
+  transform: translateX(-4px);
 }
 
-/* ==================== HERO SEAL ==================== */
-.aoc-hero-seal {
-  box-shadow: 0 12px 32px rgba(0, 20, 40, 0.34);
+.nav-sub-item:hover > .nav-flyout.nav-flyout-left,
+.nav-sub-item:focus-within > .nav-flyout.nav-flyout-left {
+  transform: translateX(0);
 }
 
-/* ==================== EDITORIAL PROSE FOR SUBPAGES ==================== */
+.nav-sub-item:hover > a {
+  background-color: #F7E4C1;
+  color: var(--brand-red);
+}
+
+/* ==================== SECTION HEADING + DUAL RED/BLACK UNDERLINE ==================== */
+.section-heading-wrap {
+  position: relative;
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.section-heading {
+  display: inline-block;
+  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+  margin: 0;
+}
+
+.section-heading-line {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(17, 17, 17, 0.14);
+  margin-top: 1rem;
+}
+
+.section-heading-line::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-ink) 0%, var(--brand-red) 100%);
+  border-radius: 2px;
+}
+
+/* ==================== EDITORIAL PROSE (INNER PAGES) ==================== */
 .em-prose p {
   font-size: 14.5px;
   line-height: 1.8;
-  color: rgba(0, 54, 84, 0.9);
-  margin-bottom: 1.05rem;
+  color: rgba(17, 17, 17, 0.9);
+  margin-bottom: 1rem;
 }
 
 .em-prose h2,
-.em-prose h3,
-.em-prose h4 {
-  font-weight: 700;
-  color: var(--brand-navy);
-  margin-top: 1.4rem;
-  margin-bottom: 0.55rem;
+.em-prose h3 {
+  font-weight: 800;
+  color: var(--brand-ink);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
 }
 
-.em-prose h2 { font-size: 18px; }
-.em-prose h3 { font-size: 16px; }
-.em-prose h4 { font-size: 15px; }
+.em-prose h2 {
+  font-size: 1.3rem;
+}
+
+.em-prose h3 {
+  font-size: 1.08rem;
+  color: var(--brand-red-dark);
+}
 
 .em-prose ul {
-  list-style: disc;
-  padding-left: 1.35rem;
   margin-bottom: 1.1rem;
-  space-y: 0.35rem;
-}
-
-.em-prose ol {
-  list-style: decimal;
-  padding-left: 1.35rem;
-  margin-bottom: 1.1rem;
-}
-
-.em-prose li {
+  padding-left: 1.25rem;
+  list-style-type: disc;
+  color: rgba(17, 17, 17, 0.9);
   font-size: 14.5px;
-  line-height: 1.75;
-  color: rgba(0, 54, 84, 0.9);
-  margin-bottom: 0.3rem;
+  line-height: 1.8;
+}
+
+.em-prose ul li {
+  margin-bottom: 0.4rem;
+}
+
+.em-prose ul li::marker {
+  color: var(--brand-red);
+}
+
+.em-prose strong {
+  color: var(--brand-ink);
+  font-weight: 700;
 }
 
 .em-prose hr {
   border: 0;
-  border-top: 1px solid rgba(0, 54, 84, 0.12);
-  margin: 1.6rem 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+  margin: 1.5rem 0;
 }
 
-/* ==================== UNIVERSAL RESPONSIVE CAROUSELS ==================== */
+/* ==================== HERO AOC SEAL ==================== */
+.aoc-hero-seal {
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.52);
+}
+
+/* ==================== CAROUSELS (CLIENTES & INSTAGRAM) ==================== */
 .em-carousel-viewport {
   overflow: hidden;
+  width: 100%;
 }
 
 .em-carousel-track {
   display: flex;
-  gap: 1.25rem;
-  transition: transform 520ms var(--ease-smooth);
+  transition: transform 480ms var(--ease-smooth);
   will-change: transform;
 }
 
-.em-carousel-slide {
-  flex: 0 0 auto;
+/* Clients Carousel: 2 mobile -> 3 tablet -> 5 desktop */
+.clients-track { gap: 16px; }
+.clients-track .em-carousel-slide { flex: 0 0 calc((100% - 16px) / 2); }
+@media (min-width: 640px) {
+  .clients-track .em-carousel-slide { flex: 0 0 calc((100% - 32px) / 3); }
+}
+@media (min-width: 1024px) {
+  .clients-track .em-carousel-slide { flex: 0 0 calc((100% - 64px) / 5); }
 }
 
-.em-slide-5 { width: calc((100% - (4 * 1.25rem)) / 5); }
-.em-slide-3 { width: calc((100% - (2 * 1.25rem)) / 3); }
-.em-slide-6 { width: calc((100% - (5 * 1.25rem)) / 6); }
-.em-slide-clients { width: calc((100% - (6 * 1.25rem)) / 7); }
-
-@media (max-width: 1200px) {
-  .em-slide-5 { width: calc((100% - (3 * 1.25rem)) / 4); }
-  .em-slide-6 { width: calc((100% - (3 * 1.25rem)) / 4); }
-  .em-slide-clients { width: calc((100% - (4 * 1.25rem)) / 5); }
+/* Instagram Carousel: 2 mobile -> 3 tablet -> 6 desktop */
+.ig-track { gap: 14px; }
+.ig-track .em-carousel-slide { flex: 0 0 calc((100% - 14px) / 2); }
+@media (min-width: 768px) {
+  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 28px) / 3); }
+}
+@media (min-width: 1024px) {
+  .ig-track .em-carousel-slide { flex: 0 0 calc((100% - 70px) / 6); }
 }
 
-@media (max-width: 900px) {
-  .em-slide-5 { width: calc((100% - (1 * 1.25rem)) / 2); }
-  .em-slide-3 { width: calc((100% - (1 * 1.25rem)) / 2); }
-  .em-slide-6 { width: calc((100% - (2 * 1.25rem)) / 3); }
-  .em-slide-clients { width: calc((100% - (2 * 1.25rem)) / 3); }
-}
-
-@media (max-width: 640px) {
-  .em-slide-5 { width: 100%; }
-  .em-slide-3 { width: 100%; }
-  .em-slide-6 { width: calc((100% - (1 * 1.25rem)) / 2); }
-  .em-slide-clients { width: calc((100% - (1 * 1.25rem)) / 2); }
-}
-
-.em-carousel-dot {
-  position: relative;
+.em-carousel-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 32px;
+  color: var(--brand-ink);
+  background: transparent;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.em-carousel-arrow:hover {
+  background-color: rgba(217, 4, 4, 0.1);
+  color: var(--brand-red);
+}
+
+.em-carousel-dot {
+  width: 28px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   border: 0;
   background: transparent;
@@ -236,12 +274,12 @@ body {
   width: 22px;
   height: 3px;
   border-radius: 2px;
-  background-color: rgba(0, 54, 84, 0.24);
+  background-color: rgba(17, 17, 17, 0.25);
   transition: background-color 220ms ease, width 220ms ease;
 }
 
 .em-carousel-dot[aria-selected="true"]::after {
-  background-color: var(--brand-navy);
+  background-color: var(--brand-red);
   width: 28px;
 }
 
@@ -292,7 +330,7 @@ dialog.em-modal {
 }
 
 dialog.em-modal::backdrop {
-  background: rgba(0, 26, 44, 0.68);
+  background: rgba(10, 10, 10, 0.72);
   backdrop-filter: blur(4px);
 }
 
@@ -329,6 +367,6 @@ dialog.em-modal[open] .em-modal-box {
   .wa-pulse-ring { animation: none; }
   #mobile-menu:not(.hidden) .mobile-menu-backdrop,
   #mobile-menu:not(.hidden) .mobile-menu-panel { animation: none; }
-  .has-motion [data-aos] { opacity: 1 !important; transform: none !important; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  .has-motion [data-aos] { opacity: 1; transform: none; transition: none; }
+  .em-carousel-track, .service-banner-card img { transition: none; }
 }

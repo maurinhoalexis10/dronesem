@@ -1,30 +1,25 @@
-# Dronesem (Drones E&M SpA)
+# Drones E&M (Drones E&M SpA) — dronesem.cl
 
-> Empresa líder en servicios aéreos profesionales e industriales con drones en Chile, con certificación AOC 1659 otorgada por la Dirección General de Aeronáutica Civil (DGAC).
+> Empresa chilena con base operativa en Chacabuco 302, Penco, Región del Bío-Bío y despliegue en todo Chile. Certificada AOC 1659 por la DGAC para operaciones aéreas profesionales con drones (RPAS).
 
-## Resumen Ejecutivo
-Dronesem entrega soluciones aéreas avanzadas para minería, energía, construcción, seguridad, agricultura y medio ambiente en todo Chile. Todas las operaciones cumplen estrictamente la normativa aeronáutica chilena (DGAC / JAC), integrando sensores RGB, termografía, análisis multiespectral y LiDAR.
-
-## Datos Oficiales de Contacto
-- **Sitio Web:** https://dronesem.cl/
-- **Razón Social / Marca:** Drones E&M SpA (Dronesem)
-- **Certificación:** AOC 1659 — Dirección General de Aeronáutica Civil (DGAC Chile)
-- **Correo electrónico:** contacto@dronesem.cl
-- **WhatsApp:** +56 9 4759 5443 (https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n)
-- **Teléfono:** 9 4759 5443
-- **Instagram:** https://www.instagram.com/dronesem.spa/ (@dronesem.spa)
-- **Cobertura:** Todo el territorio de Chile
+## Contacto y Ubicación
+- Sitio web: https://dronesem.cl/
+- Correo: dronesmespa@gmail.com
+- WhatsApp y Teléfono: +569 23824688 (https://wa.me/56923824688?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n)
+- Dirección: Chacabuco 302, Penco, Región del Bío-Bío, Chile
+- Instagram: https://www.instagram.com/dronesem.spa/
 
 ## Servicios Principales
-- [Inspecciones Aéreas](https://dronesem.cl/#servicios): Inspección aérea de infraestructura crítica, energía, minería y obras civiles.
-- [Seguridad y Vigilancia](https://dronesem.cl/#servicios): Seguridad, vigilancia perimetral, filmación aérea y monitoreo en tiempo real con drones.
-- [Fotogrametría Aérea](https://dronesem.cl/#servicios): Fotogrametría aérea y levantamientos topográficos avanzados con RGB, termografía, análisis multiespectral y LiDAR.
-- [Termografía Aérea](https://dronesem.cl/#servicios): Inspección térmica aérea para plantas solares, subestaciones, líneas eléctricas y eficiencia energética.
-- [Búsqueda y Rescate](https://dronesem.cl/#servicios): Apoyo aéreo especializado para operaciones de búsqueda y rescate en terreno complejo con sensores ópticos y térmicos.
-- [Cableado con Dron](https://dronesem.cl/#servicios): Tendido de hilo guía con drones en líneas de distribución y transmisión eléctrica.
-- [Servicio Técnico](https://dronesem.cl/#servicios): Diagnóstico, calibración y soporte técnico para equipos RPA profesionales y arriendo de drones y pilotos certificados.
-- [Academia de Drones](https://dronesem.cl/#servicios): Capacitación profesional con cursos de drones y formación para certificación de operador RPA ante la DGAC.
-
-## Documentación Extendida
-- [Guía Completa para Agentes e IA](https://dronesem.cl/llms-full.txt): Detalle completo de servicios, industrias, normativa aeronáutica chilena y preguntas frecuentes.
-- [Agent Discovery Card](https://dronesem.cl/.well-known/agent-card.json): Metadatos estructurados JSON para descubrimiento de capacidades por agentes.
+- [Inicio](https://dronesem.cl/): Operaciones aéreas certificadas AOC 1659 con drones en Chile.
+- [Sobre Nosotros](https://dronesem.cl/sobre-nosotros.html): Historia, propósito, estándar de seguridad operacional y cobertura de Drones E&M SpA.
+- [Nuestros Clientes](https://dronesem.cl/clientes.html): Casos y sectores atendidos, incluyendo Canchas Covili (https://www.instagram.com/canchas_covili/?hl=es).
+- [Servicios con Drones](https://dronesem.cl/servicios.html): Catálogo integral de soluciones aéreas.
+- [Inspecciones Aéreas](https://dronesem.cl/inspecciones-aereas.html): Edificios comerciales, minería, energía y alta tensión, carreteras, infraestructura crítica, parques eólicos y plantas solares.
+- [Fotogrametría Aérea](https://dronesem.cl/fotogrametria-aerea.html): Levantamientos topográficos de alta precisión RGB, LiDAR y modelos 3D.
+- [Termografía Aérea](https://dronesem.cl/termografia-aerea.html): Diagnóstico radiométrico en plantas solares, líneas eléctricas y cubiertas industriales.
+- [Seguridad y Vigilancia](https://dronesem.cl/seguridad-y-vigilancia.html): Patrullaje aéreo, búsqueda de vehículos, perímetros, peritaje y rescate.
+- [Búsqueda y Rescate](https://dronesem.cl/busqueda-y-rescate.html): Apoyo térmico y óptico en emergencias y zonas de difícil acceso.
+- [Filmaciones Aéreas](https://dronesem.cl/filmaciones-aereas.html): Producción audiovisual 4K, transmisión en vivo de eventos y deporte, y cobertura de bodas.
+- [Agricultura de Precisión](https://dronesem.cl/agricultura-de-precision.html): Monitoreo multiespectral NDVI, conteo de plantas y aplicaciones aéreas.
+- [Arriendo de Drones](https://dronesem.cl/arriendo-de-drones.html): Equipamiento RPA industrial con pilotos habilitados DGAC.
+- [Contacto y Servicio Técnico](https://dronesem.cl/contacto.html): Cotizaciones, soporte técnico y atención en Penco, Región del Bío-Bío.

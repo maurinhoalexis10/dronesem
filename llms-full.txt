@@ -1,36 +1,24 @@
-# Dronesem (Drones E&M SpA) — Información Completa de Servicios Aéreos en Chile
+# Drones E&M SpA (dronesem.cl) — Documentación Completa
 
-> URL Canónica: https://dronesem.cl/
-> Certificación Oficial: AOC 1659 otorgada por la DGAC (Dirección General de Aeronáutica Civil de Chile)
-> Contacto Directo: contacto@dronesem.cl | +56 9 4759 5443 | @dronesem.spa
+## Resumen Institucional
+Drones E&M SpA es una compañía chilena especializada en operaciones aéreas profesionales con aeronaves pilotadas a distancia (RPAS). Con casa matriz en **Chacabuco 302, Penco, Región del Bío-Bío** y cobertura en todo el territorio nacional, operamos bajo **Certificado de Operador Aéreo (AOC) N° 1659** otorgado por la Dirección General de Aeronáutica Civil (DGAC) y seguros vigentes ante la Junta Aeronáutica Civil (JAC).
 
-## Acerca de Dronesem
-En Dronesem somos una empresa líder en servicios con drones en Chile, especializada en soluciones aéreas avanzadas para industrias como minería, energía, construcción, seguridad, agricultura y medio ambiente. Contamos con certificación AOC 1659 otorgada por la DGAC, lo que garantiza operaciones seguras, reguladas y bajo altos estándares de calidad. Nuestro equipo combina experiencia técnica, innovación y tecnología de última generación para entregar resultados precisos, eficientes y confiables.
+## Datos Oficiales de Contacto
+- **Razón social:** Drones E&M SpA
+- **Dominio:** https://dronesem.cl/
+- **Dirección:** Chacabuco 302, Penco, Región del Bío-Bío, Chile
+- **Teléfono y WhatsApp:** +569 23824688
+- **Correo electrónico:** dronesmespa@gmail.com
+- **Instagram oficial:** https://www.instagram.com/dronesem.spa/
 
-## Soluciones Profesionales con Drones
-Ofrecemos servicios con drones profesionales e industriales en Chile, diseñados para optimizar procesos, reducir costos operativos y mejorar la toma de decisiones en proyectos de alta exigencia:
+## Líneas de Servicio
+1. **Inspecciones Aéreas Técnicas:** Evaluación detallada en edificios comerciales, faenas mineras, redes de energía y alta tensión, carreteras y vías férreas, infraestructura crítica, torres de telecomunicaciones, parques eólicos, plantas solares e izaje de materiales.
+2. **Fotogrametría y Topografía Aérea:** Ortomosaicos georreferenciados, modelos digitales de elevación (DSM/DTM), cálculo de volúmenes, nubes de puntos LiDAR y seguimiento de obras.
+3. **Termografía Aérea Radiométrica:** Detección sin contacto de puntos calientes y fallas térmicas en sistemas fotovoltaicos, subestaciones, envolventes de edificios e instalaciones industriales.
+4. **Seguridad, Vigilancia y Rescate:** Patrullaje preventivo diurno y nocturno con cámaras térmicas y zoom óptico, apoyo en rastreo vehicular, resguardo perimetral, peritaje técnico y operaciones de búsqueda y rescate en emergencias.
+5. **Filmaciones Aéreas y Transmisión en Vivo:** Captura cinematográfica en 4K/6K, cobertura de eventos deportivos y corporativos, streaming aéreo en tiempo real y bodas.
+6. **Agricultura de Precisión:** Mapeo multiespectral (NDVI), conteo de plantas, evaluación hídrica y fertilización o fumigación dirigida con drones agrícolas.
+7. **Arriendo de Drones y Servicio Técnico:** Disponibilidad de flotas RPA certificadas con pilotos habilitados y asistencia técnica especializada.
 
-1. **Fotogrametría Aérea y Topografía Avanzada:** Levantamientos topográficos de alta precisión integrando tecnología RGB, termografía, análisis multiespectral y LiDAR. Entrega de ortomosaicos georreferenciados, modelos digitales de elevación (DEM/DSM), nubes de puntos y cubicación.
-2. **Inspecciones Aéreas de Infraestructura Crítica:** Revisión técnica sin detención operacional de torres de transmisión, aerogeneradores, plantas mineras, techumbres industriales, puentes y obras civiles.
-3. **Termografía Aérea:** Detección radiométrica de puntos calientes, anomalías eléctricas y pérdidas térmicas en parques fotovoltaicos, líneas de alta tensión e instalaciones industriales.
-4. **Seguridad, Vigilancia y Filmación Aérea:** Monitoreo perimetral en tiempo real, vigilancia aérea para recintos industriales y filmación aérea profesional en alta definición.
-5. **Búsqueda y Rescate (SAR):** Soporte aéreo rápido en zonas de difícil acceso o cordillera mediante cámaras zoom óptico y sensores térmicos.
-6. **Cableado con Dron (Tendido de Hilo Guía):** Instalación aérea segura y eficiente de hilo guía en líneas de distribución y transmisión eléctrica sobre quebradas, ríos o terrenos complejos.
-7. **Agricultura de Precisión:** Análisis multiespectral de cultivos, índices vegetacionales (NDVI) y monitoreo hídrico para optimizar rendimientos agrícolas.
-8. **Arriendo de Drones, Pilotos RPA y Servicio Técnico:** Arriendo de equipamiento RPA industrial con pilotos certificados DGAC, además de soporte técnico y mantenimiento especializado.
-9. **Academia de Drones:** Capacitación profesional mediante cursos de drones y formación para la certificación de operador RPA ante la DGAC.
-
-## Normativa Aeronáutica Chilena (DGAC / JAC)
-Bajo la Normativa Aeronáutica Chilena vigente, todos los equipos drones que operan comercialmente deben cumplir los siguientes requisitos obligatorios:
-- Estar registrados ante la Dirección General de Aeronáutica Civil (DGAC).
-- Ser operados por pilotos certificados, con sus respectivas habilitaciones vigentes.
-- Contar con pólizas de seguro contra daños a terceros, con resolución aprobada por la Junta Aeronáutica Civil (JAC).
-- Obtener permiso o autorización aérea específica para cada vuelo.
-
-El incumplimiento de esta normativa puede conllevar sanciones que incluyen presidio menor y multas que van desde las 50 hasta las 500 UTM. Dronesem opera bajo Certificación AOC 1659 garantizando cumplimiento integral en cada misión.
-
-## Contacto y Cotizaciones
-- **Correo:** contacto@dronesem.cl
-- **WhatsApp Directo:** https://wa.me/56947595443?text=Hola%2C%20quiero%20mas%20informaci%C3%B3n
-- **Teléfono:** +56 9 4759 5443 (9 4759 5443)
-- **Instagram:** https://www.instagram.com/dronesem.spa/
+## Clientes y Colaboraciones
+Entre nuestros clientes destacados se encuentra **Canchas Covili** (https://www.instagram.com/canchas_covili/?hl=es), junto a proyectos ejecutados para minería, energía renovable, ingeniería civil, construcción, agroindustria y seguridad en la Región del Bío-Bío y todo Chile.
